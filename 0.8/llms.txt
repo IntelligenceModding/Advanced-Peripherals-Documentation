@@ -1,0 +1,95 @@
+# Advanced Peripherals
+
+> Documentation for Advanced Peripherals, a CC:Tweaked addon mod for Minecraft.
+
+Reference documentation for Advanced Peripherals blocks, turtle upgrades, Smart Glasses modules, and mod integrations for CC:Tweaked.
+
+## Guides
+
+- [Cookbook & Examples](<https://docs.advanced-peripherals.de/0.8/guides/cookbook/index.md>)
+- [Cooldowns and Fuel consumption](<https://docs.advanced-peripherals.de/0.8/guides/cooldowns_and_fuel_consumption/index.md>)
+- [Disabled Peripherals](<https://docs.advanced-peripherals.de/0.8/guides/disabled_peripherals/index.md>)
+- [Item and Fluid Filters](<https://docs.advanced-peripherals.de/0.8/guides/filters/index.md>)
+- [How to: report a bug or request a feature](<https://docs.advanced-peripherals.de/0.8/guides/how_to_report/index.md>)
+- [Lua Objects](<https://docs.advanced-peripherals.de/0.8/guides/lua_objects/index.md>)
+- [Migrating from 0.7 to 0.8](<https://docs.advanced-peripherals.de/0.8/guides/migrating_to_0_8/index.md>)
+
+## Peripherals
+
+- [Energy/Fluid/Gas Detector](<https://docs.advanced-peripherals.de/0.8/peripherals/base_detector/index.md>)
+- [Base Peripheral](<https://docs.advanced-peripherals.de/0.8/peripherals/base_peripheral/index.md>)
+- [ME/RS Bridge](<https://docs.advanced-peripherals.de/0.8/peripherals/base_storage_bridge/index.md>)
+- [Block Reader](<https://docs.advanced-peripherals.de/0.8/peripherals/block_reader/index.md>)
+- [Chat Box](<https://docs.advanced-peripherals.de/0.8/peripherals/chat_box/index.md>)
+- [Colony Integrator](<https://docs.advanced-peripherals.de/0.8/peripherals/colony_integrator/index.md>)
+- [Distance Detector](<https://docs.advanced-peripherals.de/0.8/peripherals/distance_detector/index.md>)
+- [Environment Detector](<https://docs.advanced-peripherals.de/0.8/peripherals/environment_detector/index.md>)
+- [Geo Scanner](<https://docs.advanced-peripherals.de/0.8/peripherals/geo_scanner/index.md>)
+- [Peripherals](<https://docs.advanced-peripherals.de/0.8/peripherals/index.md>)
+- [Inventory Manager](<https://docs.advanced-peripherals.de/0.8/peripherals/inventory_manager/index.md>)
+- [NBT Storage](<https://docs.advanced-peripherals.de/0.8/peripherals/nbt_storage/index.md>)
+- [Player Detector](<https://docs.advanced-peripherals.de/0.8/peripherals/player_detector/index.md>)
+- [Redstone Integrator](<https://docs.advanced-peripherals.de/0.8/peripherals/redstone_integrator/index.md>)
+- [Smart Rail](<https://docs.advanced-peripherals.de/0.8/peripherals/smart_rail/index.md>)
+
+## Turtles
+
+- [Chatty Turtle](<https://docs.advanced-peripherals.de/0.8/turtles/chatty_turtle/index.md>)
+- [Chunky Turtle](<https://docs.advanced-peripherals.de/0.8/turtles/chunky_turtle/index.md>)
+- [Compass Turtle](<https://docs.advanced-peripherals.de/0.8/turtles/compass_turtle/index.md>)
+- [Environment Turtle](<https://docs.advanced-peripherals.de/0.8/turtles/environment_turtle/index.md>)
+- [Geoscanning Turtle](<https://docs.advanced-peripherals.de/0.8/turtles/geo_scanner_turtle/index.md>)
+- [Turtles](<https://docs.advanced-peripherals.de/0.8/turtles/index.md>)
+- [End Automata](<https://docs.advanced-peripherals.de/0.8/turtles/metaphysics/end_automata/index.md>)
+- [Husbandry Automata](<https://docs.advanced-peripherals.de/0.8/turtles/metaphysics/husbandry_automata/index.md>)
+- [Overpowered Automata](<https://docs.advanced-peripherals.de/0.8/turtles/metaphysics/overpowered_automata/index.md>)
+- [Weak Automata](<https://docs.advanced-peripherals.de/0.8/turtles/metaphysics/weak_automata/index.md>)
+- [Player Turtle](<https://docs.advanced-peripherals.de/0.8/turtles/player_turtle/index.md>)
+- [Saddle Turtle](<https://docs.advanced-peripherals.de/0.8/turtles/saddle_turtle/index.md>)
+
+## Modules
+
+- [Hotkey Module](<https://docs.advanced-peripherals.de/0.8/modules/hotkey/index.md>)
+- [Modules](<https://docs.advanced-peripherals.de/0.8/modules/index.md>)
+- [Keyboard](<https://docs.advanced-peripherals.de/0.8/modules/keyboard/index.md>)
+- [Night Vision Module](<https://docs.advanced-peripherals.de/0.8/modules/night_vision/index.md>)
+- [Overlay Module](<https://docs.advanced-peripherals.de/0.8/modules/overlay/index.md>)
+
+## Items
+
+- [AE Disk Cell](<https://docs.advanced-peripherals.de/0.8/items/ae_disk_cell/index.md>)
+- [Chunk Controller](<https://docs.advanced-peripherals.de/0.8/items/chunk_controller/index.md>)
+- [Computer Tool](<https://docs.advanced-peripherals.de/0.8/items/computer_tool/index.md>)
+- [Items](<https://docs.advanced-peripherals.de/0.8/items/index.md>)
+- [Memory Card](<https://docs.advanced-peripherals.de/0.8/items/memory_card/index.md>)
+- [Pocket Computers](<https://docs.advanced-peripherals.de/0.8/items/pocket_computer/index.md>)
+- [Smart Chestplate](<https://docs.advanced-peripherals.de/0.8/items/smart_chestplate/index.md>)
+- [Smart Glasses](<https://docs.advanced-peripherals.de/0.8/items/smart_glasses/index.md>)
+- [Smart Glasses Interface](<https://docs.advanced-peripherals.de/0.8/items/smart_glasses_interface/index.md>)
+
+## Mod Integrations
+
+- [Cable P2P Tunnel](<https://docs.advanced-peripherals.de/0.8/integrations/ae2/cable_p2p_tunnel/index.md>)
+- [Flowers](<https://docs.advanced-peripherals.de/0.8/integrations/botania/flowers/index.md>)
+- [Mana Pool](<https://docs.advanced-peripherals.de/0.8/integrations/botania/pool/index.md>)
+- [Mana Spreader](<https://docs.advanced-peripherals.de/0.8/integrations/botania/spreader/index.md>)
+- [Basin](<https://docs.advanced-peripherals.de/0.8/integrations/create/basin/index.md>)
+- [Blaze Burner](<https://docs.advanced-peripherals.de/0.8/integrations/create/blazeburner/index.md>)
+- [Blocks with Filter Behaviour](<https://docs.advanced-peripherals.de/0.8/integrations/create/filterbehaviour/index.md>)
+- [Fluid Tank](<https://docs.advanced-peripherals.de/0.8/integrations/create/fluidtank/index.md>)
+- [Blocks with Scroll Behaviour](<https://docs.advanced-peripherals.de/0.8/integrations/create/scrollbehaviour/index.md>)
+- [Beacon](<https://docs.advanced-peripherals.de/0.8/integrations/minecraft/beacon/index.md>)
+- [Note Block](<https://docs.advanced-peripherals.de/0.8/integrations/minecraft/noteblock/index.md>)
+- [Ender cell](<https://docs.advanced-peripherals.de/0.8/integrations/powah/ender_cell/index.md>)
+- [Energy cell](<https://docs.advanced-peripherals.de/0.8/integrations/powah/energy_cell/index.md>)
+- [Furnator](<https://docs.advanced-peripherals.de/0.8/integrations/powah/furnator/index.md>)
+- [Magmator](<https://docs.advanced-peripherals.de/0.8/integrations/powah/magmator/index.md>)
+- [Reactor](<https://docs.advanced-peripherals.de/0.8/integrations/powah/reactor/index.md>)
+- [Solar panel](<https://docs.advanced-peripherals.de/0.8/integrations/powah/solar_panel/index.md>)
+- [Thermo generator](<https://docs.advanced-peripherals.de/0.8/integrations/powah/thermo_generator/index.md>)
+
+## Changelogs
+
+- [Changelog 0.7.24r](<https://docs.advanced-peripherals.de/0.8/changelogs/0.7.24r/index.md>)
+- [Changelog 0.7r](<https://docs.advanced-peripherals.de/0.8/changelogs/0.7r/index.md>)
+- [Changelog 0.8](<https://docs.advanced-peripherals.de/0.8/changelogs/0.8/index.md>)
