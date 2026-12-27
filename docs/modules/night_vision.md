@@ -1,5 +1,8 @@
 ---
 comments: true
+tags:
+  - smart-glasses
+  - 0.8-new
 ---
 
 # Night Vision Module

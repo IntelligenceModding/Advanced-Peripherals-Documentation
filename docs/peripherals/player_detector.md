@@ -1,5 +1,10 @@
 ---
 comments: true
+tags:
+  - peripheral
+  - events
+  - pocket-upgrade
+  - turtle-upgrade
 ---
 
 # Player Detector

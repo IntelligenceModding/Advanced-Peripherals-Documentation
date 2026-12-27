@@ -1,5 +1,9 @@
 ---
 comments: true
+tags:
+  - peripheral
+  - 0.8-new
+  - events
 ---
 
 # Smart Rail

@@ -1,5 +1,8 @@
 ---
 comments: true
+tags:
+  - item
+  - pocket-upgrade
 ---
 
 # Pocket Computers

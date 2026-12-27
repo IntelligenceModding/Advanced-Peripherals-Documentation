@@ -1,5 +1,9 @@
 ---
 comments: true
+tags:
+  - item
+  - 0.8-new
+  - smart-glasses
 ---
 
 # Smart Glasses Interface

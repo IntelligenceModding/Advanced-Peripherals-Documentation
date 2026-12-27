@@ -1,5 +1,9 @@
 ---
 comments: true
+tags:
+  - smart-glasses
+  - 0.8-new
+  - events
 ---
 
 # Overlay Module

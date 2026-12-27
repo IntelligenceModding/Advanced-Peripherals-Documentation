@@ -1,5 +1,7 @@
 ---
 comments: true
+tags:
+  - peripheral
 ---
 
 # NBT Storage

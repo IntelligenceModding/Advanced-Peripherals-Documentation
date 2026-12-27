@@ -1,11 +1,14 @@
 ---
 comments: true
+tags:
+  - item
+  - 0.8-new
+  - smart-glasses
 ---
 
 # Smart Chestplate
 
-!!! picture inline end
-    ![!Image of the Smart Chestplate item](../img/previews/smart_chestplate.png){ align=right }
+<!-- TODO: add ../img/previews/smart_chestplate.png once available -->
 
 The Smart Chestplate is an advanced chestplate that gives the wearer 5 extra programmable arms (Smart Hands), each with its own inventory slot and a 10-block reach relative to the wearer's eyes.
 

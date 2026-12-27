@@ -1,5 +1,7 @@
 ---
 comments: true
+tags:
+  - peripheral
 ---
 
 # Base Peripheral

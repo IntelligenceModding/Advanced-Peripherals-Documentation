@@ -1,5 +1,8 @@
 ---
 comments: true
+tags:
+  - peripheral
+  - events
 ---
 
 # Block Reader

@@ -1,5 +1,9 @@
 ---
 comments: true
+tags:
+  - peripheral
+  - pocket-upgrade
+  - turtle-upgrade
 ---
 
 # Geo Scanner

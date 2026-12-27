@@ -1,5 +1,10 @@
 ---
 comments: true
+tags:
+  - peripheral
+  - events
+  - pocket-upgrade
+  - turtle-upgrade
 ---
 
 # Chat Box
@@ -67,11 +72,11 @@ Returns true if the message is successfully sent, or nil and an error message if
     range: number | nil = the broadcast range
     prefix: string | nil = change the text that appears inside the brackets at the start of a message. Defaults to "AP".
     brackets: string | nil = used around the prefix. Must specify a two length string like "[]", "()", "<>", ...
-    bracketsColor: string | nil = specifies the color to use for the brackets, must be in the [MOTD code format](https://www.digminecraft.com/lists/color_list_pc.php).
+    bracketsColor: string | nil = specifies the color to use for the brackets in MOTD color code format (e.g. "&b")
 }
 ```
 
-Returns true if the message is successfully sent, or nil and an error message if it fails.
+See the [MOTD color code list](https://www.digminecraft.com/lists/color_list_pc.php) for valid `bracketsColor` values.
 
 ```lua linenums="1"
 local chatBox = peripheral.find("chat_box")
@@ -114,7 +119,7 @@ local message = {
         color = "aqua",
         clickEvent = {
             action = "open_url",
-            value = "https://advancedperipherals.madefor.cc/"
+            value = "https://docs.advanced-peripherals.de/"
         }
     },
     {text = " for the AP "},

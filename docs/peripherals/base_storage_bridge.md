@@ -1,3 +1,13 @@
+---
+tags:
+  - peripheral
+  - 0.8-new
+  - events
+  - ae2
+  - rs
+  - mekanism
+---
+
 # Storage System Functions
 
 Starting from AP 0.8, the ME Bridge (`me_bridge`) and RS Bridge (`rs_bridge`) share the same functionality and additional peripheral type `storage_bridge` along with the new crafting system. The ME Bridge also exposes the additional peripheral type `multi_drive` for mounted [AE Disk Cells](../items/ae_disk_cell.md).  

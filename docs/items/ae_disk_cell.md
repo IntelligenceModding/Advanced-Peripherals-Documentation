@@ -1,11 +1,14 @@
 ---
 comments: true
+tags:
+  - item
+  - 0.8-new
+  - ae2
 ---
 
 # AE Disk Cell
 
-!!! picture inline end
-    ![!Image of AE Disk Cell items](../img/previews/ae_disk_cell.png){ align=right }
+<!-- TODO: add ../img/previews/ae_disk_cell.png once available -->
 
 AE Disk Cells can be placed into an ME Drive or ME Chest to provide ComputerCraft disk storage through an [ME Bridge](../peripherals/base_storage_bridge.md).
 

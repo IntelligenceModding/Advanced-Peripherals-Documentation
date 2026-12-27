@@ -1,5 +1,9 @@
 ---
 comments: true
+tags:
+  - turtle-upgrade
+  - automata
+  - events
 ---
 
 # Overpowered Automata

@@ -1,5 +1,8 @@
 ---
 comments: true
+tags:
+  - integration
+  - create
 ---
 
 # Blaze Burner

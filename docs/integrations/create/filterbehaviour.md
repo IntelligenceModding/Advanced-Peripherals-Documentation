@@ -1,5 +1,9 @@
 ---
 comments: true
+tags:
+  - integration
+  - create
+  - 0.8-new
 ---
 
 # Blocks with Filter Behaviours

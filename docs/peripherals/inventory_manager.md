@@ -1,5 +1,8 @@
 ---
 comments: true
+tags:
+  - peripheral
+  - pocket-upgrade
 ---
 
 # Inventory Manager

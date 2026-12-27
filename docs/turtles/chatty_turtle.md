@@ -1,5 +1,8 @@
 ---
 comments: true
+tags:
+  - turtle-upgrade
+  - events
 ---
 
 # Chatty Turtle

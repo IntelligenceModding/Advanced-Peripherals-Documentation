@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # mike needs history to manage versions
+          fetch-depth: 0 # mike and git-revision-date-localized need full history
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -30,27 +30,27 @@ jobs:
           poetry install
 
       - name: Inject Branch Name into Config
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
         run: |
-          sed -i "s|BRANCH_NAME_HERE|${{ github.ref_name }}|g" mkdocs.yml
-          
-          # Just to verify it worked in the logs
-          grep -E "branch:|edit_uri:" mkdocs.yml
+          sed -i "s|BRANCH_NAME_HERE|${BRANCH_NAME}|g" zensical.toml
+
+          # Verify substitution in logs
+          grep -E "edit_uri" zensical.toml
 
       - name: Deploy Version
         env:
           LATEST_BRANCH_NAME: '0.7'
           CANARY_BRANCH_NAME: '0.8'
-          EDIT_BRANCH_URI: edit/${{ github.ref_name }}/docs/
-          MKDOCS_PLUGINS: true
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # Get current branch name
           BRANCH_NAME=${GITHUB_REF_NAME}
-          
+
           # Configure Git
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          
+
           if [ "$BRANCH_NAME" == "$CANARY_BRANCH_NAME" ]; then
             poetry run mike deploy --push --update-aliases --alias-type redirect "$BRANCH_NAME" canary
           elif [ "$BRANCH_NAME" == "$LATEST_BRANCH_NAME" ]; then

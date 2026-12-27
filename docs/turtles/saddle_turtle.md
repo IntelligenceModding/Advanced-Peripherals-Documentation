@@ -1,5 +1,9 @@
 ---
 comments: true
+tags:
+  - turtle-upgrade
+  - 0.8-new
+  - events
 ---
 
 # Saddle Turtle
