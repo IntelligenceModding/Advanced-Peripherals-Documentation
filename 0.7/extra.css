@@ -1,5 +1,3 @@
-@import url(https://unpkg.com/simple-icons-font@v5/font/simple-icons.min.css);
-
 h2 {
     position: relative;
 }
@@ -33,24 +31,10 @@ h2::after {
     }
 }
 
-.si {
-    text-align: center;
-    vertical-align: middle;
-}
-
-b.si {
-    font-weight: normal;
-    font-size: 1.5rem;
-    padding-right: 0.3rem;
-    vertical-align: 1rem;
-}
-
-/* Center Markdown Tables (requires md_in_html extension) */
 .center-table {
     text-align: center;
 }
 
-.md-typeset .center-table :is(td,th):not([align]) {
-    /* Reset alignment for table cells */
+.md-typeset .center-table :is(td, th):not([align]) {
     text-align: initial;
 }

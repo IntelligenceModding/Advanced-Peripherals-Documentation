@@ -1,11 +1,25 @@
-<!DOCTYPE html><html lang="en" class="no-js"><head>
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
+        <meta name="description" content="A Fluid Tank is a multiblock structure which can hold fluids. With each block being able to hold 8 buckets worth.">
+      
       
       
         <link rel="canonical" href="https://docs.advanced-peripherals.de/0.7/integrations/create/fluidtank/">
+      
+      
+      
+        <link rel="describedby" href="../../../llms.txt">
+        
+          <link rel="alternate" type="text/markdown" href="./index.md">
+        
       
       
         <link rel="prev" href="../blazeburner/">
@@ -18,7 +32,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -26,10 +40,16 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -43,30 +63,32 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
     
       <link rel="stylesheet" href="../../../extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
     
     
-  <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
-            html.glightbox-open { overflow: initial; height: 100%; }
-            .gslide-title { margin-top: 0px; user-select: text; }
-            .gslide-desc { color: #666; user-select: text; }
-            .gslide-image img { background: white; }
-            .gscrollbar-fixer { padding-right: 15px; }
-            .gdesc-inner { font-size: 0.75rem; }
-            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
-            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
-            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+  <meta property="og:type" content="website" />
+<meta property="og:title" content="Fluid Tank - Advanced Peripherals" />
+<meta property="og:description" content="A Fluid Tank is a multiblock structure which can hold fluids. With each block being able to hold 8 buckets worth." />
+<meta property="og:image" content="https://docs.advanced-peripherals.de/0.7/assets/images/social/integrations/create/fluidtank.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://docs.advanced-peripherals.de/0.7/integrations/create/fluidtank/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Fluid Tank - Advanced Peripherals" />
+<meta property="twitter:description" content="A Fluid Tank is a multiblock structure which can hold fluids. With each block being able to hold 8 buckets worth." />
+<meta property="twitter:image" content="https://docs.advanced-peripherals.de/0.7/assets/images/social/integrations/create/fluidtank.png" />
+</head>
   
   
     
@@ -81,14 +103,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#fluid-tank" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -117,12 +136,13 @@ You are welcome to help us test and give feedback on our developing
     <a href="../../.." title="Advanced Peripherals" class="md-header__button md-logo" aria-label="Advanced Peripherals" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -147,20 +167,20 @@ You are welcome to help us test and give feedback on our developing
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="indigo" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="indigo" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
       </label>
     
   
@@ -176,55 +196,29 @@ You are welcome to help us test and give feedback on our developing
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
-        </button>
-      </nav>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/IntelligenceModding/Advanced-Peripherals-Documentation" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     IntelligenceModding/Advanced-Peripherals-Documentation
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -248,9 +242,6 @@ You are welcome to help us test and give feedback on our developing
       <a href="../../.." class="md-tabs__link">
         
   
-  
-    
-  
   Home
 
       </a>
@@ -264,35 +255,27 @@ You are welcome to help us test and give feedback on our developing
   
   
     
-    
-      <li class="md-tabs__item">
-        <a href="../../../blog/" class="md-tabs__link">
-          
-  
-  
-    
-  
-  Blog
-
-        </a>
-      </li>
-    
-  
-
+      
       
         
-  
-  
-  
-  
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
     
     
       <li class="md-tabs__item">
         <a href="../../../guides/disabled_peripherals/" class="md-tabs__link">
           
-  
-  
-    
   
   Guides
 
@@ -308,13 +291,41 @@ You are welcome to help us test and give feedback on our developing
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../peripherals/chat_box/" class="md-tabs__link">
           
-  
-  
-    
   
   Peripherals
 
@@ -330,13 +341,27 @@ You are welcome to help us test and give feedback on our developing
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../turtles/chatty_turtle/" class="md-tabs__link">
           
-  
-  
-    
   
   Turtles
 
@@ -352,13 +377,25 @@ You are welcome to help us test and give feedback on our developing
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../items/ar_goggles/" class="md-tabs__link">
           
-  
-  
-    
   
   Items
 
@@ -376,13 +413,37 @@ You are welcome to help us test and give feedback on our developing
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
         <a href="../../" class="md-tabs__link">
           
-  
-  
-    
   
   Mod Integrations
 
@@ -398,13 +459,19 @@ You are welcome to help us test and give feedback on our developing
   
   
     
+      
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../changelogs/0.7.24r/" class="md-tabs__link">
           
-  
-  
-    
   
   Changelogs
 
@@ -425,7 +492,7 @@ You are welcome to help us test and give feedback on our developing
           
             
               
-              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
@@ -439,7 +506,7 @@ You are welcome to help us test and give feedback on our developing
     <a href="../../.." title="Advanced Peripherals" class="md-nav__button md-logo" aria-label="Advanced Peripherals" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
     Advanced Peripherals
@@ -449,7 +516,7 @@ You are welcome to help us test and give feedback on our developing
       <a href="https://github.com/IntelligenceModding/Advanced-Peripherals-Documentation" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     IntelligenceModding/Advanced-Peripherals-Documentation
@@ -473,8 +540,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Home
-  
+  Home
 
     
   </span>
@@ -496,266 +562,6 @@ You are welcome to help us test and give feedback on our developing
     
       
         
-          
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../../blog/" class="md-nav__link ">
-              
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Blog
-  
-
-    
-  </span>
-  
-  
-
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Blog
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2">
-        
-          
-          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Archive
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Archive
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-    
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../blog/archive/2025/01/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    January 2025
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3">
-        
-          
-          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Categories
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Categories
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-    
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../blog/category/general/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    General
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
       
         
       
@@ -778,18 +584,17 @@ You are welcome to help us test and give feedback on our developing
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Guides
-  
+  Guides
 
     
   </span>
@@ -799,19 +604,19 @@ You are welcome to help us test and give feedback on our developing
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Guides
-  
+  Guides
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -824,8 +629,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Disabled Peripherals
-  
+  Disabled Peripherals
 
     
   </span>
@@ -836,10 +640,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -852,8 +656,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Lua Objects
-  
+  Lua Objects
 
     
   </span>
@@ -864,10 +667,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -880,8 +683,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Item and Fluid Filters
-  
+  Item and Fluid Filters
 
     
   </span>
@@ -892,10 +694,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -908,8 +710,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Cooldowns and Fuel consumption
-  
+  Cooldowns and Fuel consumption
 
     
   </span>
@@ -920,10 +721,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -936,8 +737,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Storage System Functions
-  
+  Storage System Functions
 
     
   </span>
@@ -948,10 +748,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -964,8 +764,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    How to: report a bug or request a feature
-  
+  How to: report a bug or request a feature
 
     
   </span>
@@ -976,10 +775,11 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1031,18 +831,17 @@ You are welcome to help us test and give feedback on our developing
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Peripherals
-  
+  Peripherals
 
     
   </span>
@@ -1052,19 +851,19 @@ You are welcome to help us test and give feedback on our developing
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Peripherals
-  
+  Peripherals
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1077,8 +876,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Chat Box
-  
+  Chat Box
 
     
   </span>
@@ -1089,10 +887,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1105,8 +903,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Energy Detector
-  
+  Energy Detector
 
     
   </span>
@@ -1117,10 +914,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1133,8 +930,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Environment Detector
-  
+  Environment Detector
 
     
   </span>
@@ -1145,10 +941,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1161,8 +957,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Player Detector
-  
+  Player Detector
 
     
   </span>
@@ -1173,10 +968,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1189,8 +984,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Inventory Manager
-  
+  Inventory Manager
 
     
   </span>
@@ -1201,10 +995,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1217,8 +1011,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    NBT Storage
-  
+  NBT Storage
 
     
   </span>
@@ -1229,10 +1022,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1245,8 +1038,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Block Reader
-  
+  Block Reader
 
     
   </span>
@@ -1257,10 +1049,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1273,8 +1065,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Geo Scanner
-  
+  Geo Scanner
 
     
   </span>
@@ -1285,10 +1076,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1301,8 +1092,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Redstone Integrator
-  
+  Redstone Integrator
 
     
   </span>
@@ -1313,10 +1103,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1329,8 +1119,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    AR Controller
-  
+  AR Controller
 
     
   </span>
@@ -1341,10 +1130,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1357,8 +1146,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    ME Bridge
-  
+  ME Bridge
 
     
   </span>
@@ -1369,10 +1157,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1385,8 +1173,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    RS Bridge
-  
+  RS Bridge
 
     
   </span>
@@ -1397,10 +1184,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1413,8 +1200,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Colony Integrator
-  
+  Colony Integrator
 
     
   </span>
@@ -1425,10 +1211,11 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1466,18 +1253,17 @@ You are welcome to help us test and give feedback on our developing
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Turtles
-  
+  Turtles
 
     
   </span>
@@ -1487,19 +1273,19 @@ You are welcome to help us test and give feedback on our developing
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Turtles
-  
+  Turtles
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1512,8 +1298,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Chatty Turtle
-  
+  Chatty Turtle
 
     
   </span>
@@ -1524,10 +1309,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1540,8 +1325,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Chunky Turtle
-  
+  Chunky Turtle
 
     
   </span>
@@ -1552,10 +1336,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1568,8 +1352,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Environment Turtle
-  
+  Environment Turtle
 
     
   </span>
@@ -1580,10 +1363,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1596,8 +1379,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Player Turtle
-  
+  Player Turtle
 
     
   </span>
@@ -1608,10 +1390,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1624,8 +1406,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Geoscanning Turtle
-  
+  Geoscanning Turtle
 
     
   </span>
@@ -1636,10 +1417,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1666,18 +1447,17 @@ You are welcome to help us test and give feedback on our developing
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
         
           
-          <label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Metaphysics
-  
+  Metaphysics
 
     
   </span>
@@ -1687,19 +1467,19 @@ You are welcome to help us test and give feedback on our developing
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Metaphysics
-  
+  Metaphysics
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1712,8 +1492,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Weak Automata
-  
+  Weak Automata
 
     
   </span>
@@ -1724,10 +1503,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1740,8 +1519,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Husbandry Automata
-  
+  Husbandry Automata
 
     
   </span>
@@ -1752,10 +1530,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1768,8 +1546,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    End Automata
-  
+  End Automata
 
     
   </span>
@@ -1780,10 +1557,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1796,8 +1573,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Overpowered Automata
-  
+  Overpowered Automata
 
     
   </span>
@@ -1808,18 +1584,20 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1855,18 +1633,17 @@ You are welcome to help us test and give feedback on our developing
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Items
-  
+  Items
 
     
   </span>
@@ -1876,19 +1653,19 @@ You are welcome to help us test and give feedback on our developing
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Items
-  
+  Items
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1901,8 +1678,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    AR Goggles
-  
+  AR Goggles
 
     
   </span>
@@ -1913,10 +1689,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1929,8 +1705,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Chunk Controller
-  
+  Chunk Controller
 
     
   </span>
@@ -1941,10 +1716,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1957,8 +1732,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Computer Tool
-  
+  Computer Tool
 
     
   </span>
@@ -1969,10 +1743,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1985,8 +1759,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Memory Card
-  
+  Memory Card
 
     
   </span>
@@ -1997,10 +1770,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2013,8 +1786,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Pocket Computers
-  
+  Pocket Computers
 
     
   </span>
@@ -2025,10 +1797,11 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -2081,7 +1854,7 @@ You are welcome to help us test and give feedback on our developing
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -2092,8 +1865,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Mod Integrations
-  
+  Mod Integrations
 
     
   </span>
@@ -2103,27 +1875,27 @@ You are welcome to help us test and give feedback on our developing
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Mod Integrations
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Mod Integrations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -2146,18 +1918,17 @@ You are welcome to help us test and give feedback on our developing
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Minecraft
-  
+  Minecraft
 
     
   </span>
@@ -2167,19 +1938,19 @@ You are welcome to help us test and give feedback on our developing
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Minecraft
-  
+  Minecraft
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2192,8 +1963,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Beacon
-  
+  Beacon
 
     
   </span>
@@ -2204,10 +1974,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2220,8 +1990,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Note Block
-  
+  Note Block
 
     
   </span>
@@ -2232,18 +2001,19 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2268,18 +2038,17 @@ You are welcome to help us test and give feedback on our developing
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Botania
-  
+  Botania
 
     
   </span>
@@ -2289,19 +2058,19 @@ You are welcome to help us test and give feedback on our developing
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Botania
-  
+  Botania
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2314,8 +2083,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Flowers
-  
+  Flowers
 
     
   </span>
@@ -2326,10 +2094,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2342,8 +2110,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Mana Pool
-  
+  Mana Pool
 
     
   </span>
@@ -2354,10 +2121,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2370,8 +2137,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Mana Spreader
-  
+  Mana Spreader
 
     
   </span>
@@ -2382,18 +2148,19 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -2424,18 +2191,17 @@ You are welcome to help us test and give feedback on our developing
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" checked>
         
           
-          <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Create
-  
+  Create
 
     
   </span>
@@ -2445,19 +2211,19 @@ You are welcome to help us test and give feedback on our developing
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_7_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Create
-  
+  Create
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2470,8 +2236,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Basin
-  
+  Basin
 
     
   </span>
@@ -2482,10 +2247,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2498,8 +2263,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Blaze Burner
-  
+  Blaze Burner
 
     
   </span>
@@ -2510,10 +2274,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -2522,7 +2286,7 @@ You are welcome to help us test and give feedback on our developing
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -2535,8 +2299,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Fluid Tank
-  
+  Fluid Tank
 
     
   </span>
@@ -2546,15 +2309,14 @@ You are welcome to help us test and give feedback on our developing
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Fluid Tank
-  
+  Fluid Tank
 
     
   </span>
@@ -2565,7 +2327,8 @@ You are welcome to help us test and give feedback on our developing
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -2574,16 +2337,16 @@ You are welcome to help us test and give feedback on our developing
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#functions" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Functions
-      
+      </span>
     </span>
   </a>
   
@@ -2593,9 +2356,9 @@ You are welcome to help us test and give feedback on our developing
           <li class="md-nav__item">
   <a href="#getinfo" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         getInfo
-      
+      </span>
     </span>
   </a>
   
@@ -2605,9 +2368,9 @@ You are welcome to help us test and give feedback on our developing
           <li class="md-nav__item">
   <a href="#properties" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Properties
-      
+      </span>
     </span>
   </a>
   
@@ -2626,9 +2389,9 @@ You are welcome to help us test and give feedback on our developing
         <li class="md-nav__item">
   <a href="#changelogtrivia" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Changelog/Trivia
-      
+      </span>
     </span>
   </a>
   
@@ -2641,10 +2404,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2657,8 +2420,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Mechanical Mixer
-  
+  Mechanical Mixer
 
     
   </span>
@@ -2669,10 +2431,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2685,8 +2447,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Blocks with Scroll Behaviour
-  
+  Blocks with Scroll Behaviour
 
     
   </span>
@@ -2697,18 +2458,19 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2731,7 +2493,7 @@ You are welcome to help us test and give feedback on our developing
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_5">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2742,8 +2504,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Draconic Evolution
-  
+  Draconic Evolution
 
     
   </span>
@@ -2754,29 +2515,15 @@ You are welcome to help us test and give feedback on our developing
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Draconic Evolution
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-          </ul>
-        </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2799,18 +2546,17 @@ You are welcome to help us test and give feedback on our developing
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_6">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
         
           
-          <label class="md-nav__link" for="__nav_7_6" id="__nav_7_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Immersive Engineering
-  
+  Immersive Engineering
 
     
   </span>
@@ -2820,19 +2566,19 @@ You are welcome to help us test and give feedback on our developing
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Immersive Engineering
-  
+  Immersive Engineering
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2845,8 +2591,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Redstone Wire Connector
-  
+  Redstone Wire Connector
 
     
   </span>
@@ -2857,10 +2602,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2873,8 +2618,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Redstone Probe
-  
+  Redstone Probe
 
     
   </span>
@@ -2885,18 +2629,19 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2917,18 +2662,17 @@ You are welcome to help us test and give feedback on our developing
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
         
           
-          <label class="md-nav__link" for="__nav_7_7" id="__nav_7_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Integrated Dynamics
-  
+  Integrated Dynamics
 
     
   </span>
@@ -2938,19 +2682,19 @@ You are welcome to help us test and give feedback on our developing
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_7">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_7">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Integrated Dynamics
-  
+  Integrated Dynamics
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2963,8 +2707,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Variable Store
-  
+  Variable Store
 
     
   </span>
@@ -2975,18 +2718,19 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3009,7 +2753,7 @@ You are welcome to help us test and give feedback on our developing
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -3020,8 +2764,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Mekanism
-  
+  Mekanism
 
     
   </span>
@@ -3032,29 +2775,15 @@ You are welcome to help us test and give feedback on our developing
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_8">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Mekanism
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-          </ul>
-        </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3085,18 +2814,17 @@ You are welcome to help us test and give feedback on our developing
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_9">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_9" >
         
           
-          <label class="md-nav__link" for="__nav_7_9" id="__nav_7_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_9" id="__nav_6_9_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Powah
-  
+  Powah
 
     
   </span>
@@ -3106,19 +2834,19 @@ You are welcome to help us test and give feedback on our developing
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_9">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_9">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Powah
-  
+  Powah
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3131,8 +2859,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Energy cell
-  
+  Energy cell
 
     
   </span>
@@ -3143,10 +2870,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3159,8 +2886,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Furnator
-  
+  Furnator
 
     
   </span>
@@ -3171,10 +2897,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3187,8 +2913,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Magmator
-  
+  Magmator
 
     
   </span>
@@ -3199,10 +2924,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3215,8 +2940,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Reactor
-  
+  Reactor
 
     
   </span>
@@ -3227,10 +2951,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3243,8 +2967,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Solar panel
-  
+  Solar panel
 
     
   </span>
@@ -3255,10 +2978,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3271,8 +2994,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Thermo generator
-  
+  Thermo generator
 
     
   </span>
@@ -3283,18 +3005,19 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3315,18 +3038,17 @@ You are welcome to help us test and give feedback on our developing
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_10">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_10" >
         
           
-          <label class="md-nav__link" for="__nav_7_10" id="__nav_7_10_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_10" id="__nav_6_10_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Storage Drawers
-  
+  Storage Drawers
 
     
   </span>
@@ -3336,19 +3058,19 @@ You are welcome to help us test and give feedback on our developing
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_10">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_10">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Storage Drawers
-  
+  Storage Drawers
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3361,8 +3083,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Drawer
-  
+  Drawer
 
     
   </span>
@@ -3373,18 +3094,20 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -3414,18 +3137,17 @@ You are welcome to help us test and give feedback on our developing
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Changelogs
-  
+  Changelogs
 
     
   </span>
@@ -3435,19 +3157,19 @@ You are welcome to help us test and give feedback on our developing
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Changelogs
-  
+  Changelogs
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3460,8 +3182,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Changelog 0.7.24r
-  
+  Changelog 0.7.24r
 
     
   </span>
@@ -3472,10 +3193,10 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3488,8 +3209,7 @@ You are welcome to help us test and give feedback on our developing
   <span class="md-ellipsis">
     
   
-    Changelog 0.7r
-  
+  Changelog 0.7r
 
     
   </span>
@@ -3500,10 +3220,11 @@ You are welcome to help us test and give feedback on our developing
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -3517,12 +3238,26 @@ You are welcome to help us test and give feedback on our developing
             
             
               
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -3531,16 +3266,16 @@ You are welcome to help us test and give feedback on our developing
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#functions" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Functions
-      
+      </span>
     </span>
   </a>
   
@@ -3550,9 +3285,9 @@ You are welcome to help us test and give feedback on our developing
           <li class="md-nav__item">
   <a href="#getinfo" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         getInfo
-      
+      </span>
     </span>
   </a>
   
@@ -3562,9 +3297,9 @@ You are welcome to help us test and give feedback on our developing
           <li class="md-nav__item">
   <a href="#properties" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Properties
-      
+      </span>
     </span>
   </a>
   
@@ -3583,9 +3318,9 @@ You are welcome to help us test and give feedback on our developing
         <li class="md-nav__item">
   <a href="#changelogtrivia" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Changelog/Trivia
-      
+      </span>
     </span>
   </a>
   
@@ -3603,14 +3338,22 @@ You are welcome to help us test and give feedback on our developing
             <div class="md-content" data-md-component="content">
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
+  <button type="button" title="Copy as Markdown" aria-label="Copy as Markdown" class="md-content__button md-icon" data-md-copy-url="./index.md">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"/></svg>
+  </button>
 
 
   
     <a href="https://github.com/IntelligenceModding/Advanced-Peripherals-Documentation/edit/0.7/docs/integrations/create/fluidtank.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
     </a>
   
   
@@ -3619,18 +3362,21 @@ You are welcome to help us test and give feedback on our developing
     
     <a href="https://github.com/IntelligenceModding/Advanced-Peripherals-Documentation/raw/0.7/docs/integrations/create/fluidtank.md" title="View source of this page" class="md-content__button md-icon">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"></path></svg>
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+      </span>
+      <span class="md-visually-hidden">View source of this page</span>
     </a>
   
 
 
-<h1 id="fluid-tank">Fluid Tank<a class="headerlink" href="#fluid-tank" title="Permanent link">¶</a></h1>
+<h1 id="fluid-tank">Fluid Tank<a class="headerlink" href="#fluid-tank" title="Permanent link">&para;</a></h1>
 <div class="admonition success">
 <p class="admonition-title">Available in versions 1.18+</p>
 </div>
 <div class="admonition picture inline end">
 <p class="admonition-title">Picture</p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/previews/fluid_tank.png" data-desc-position="bottom"><img align="right" alt="!Image of the Fluid Tank block" src="../img/previews/fluid_tank.png"></a></p>
+<p><a class="glightbox" data-type="image" href="../../../img/previews/fluid_tank.png"><img align="right" alt="!Image of the Fluid Tank block" src="../../../img/previews/fluid_tank.png" /></a></p>
 </div>
 <p>A Fluid Tank is a multiblock structure which can hold fluids. With each block being able to hold 8 buckets worth.</p>
 <div class="admonition warning">
@@ -3639,7 +3385,7 @@ You are welcome to help us test and give feedback on our developing
 </div>
 <p class="picture-spacing" style="--ps:1.9rem;"></p>
 
-<hr>
+<hr />
 <div class="center-table">
 <table>
 <thead>
@@ -3660,13 +3406,13 @@ You are welcome to help us test and give feedback on our developing
 </tbody>
 </table>
 </div>
-<hr>
-<h2 id="functions">Functions<a class="headerlink" href="#functions" title="Permanent link">¶</a></h2>
-<h3 id="getinfo">getInfo<a class="headerlink" href="#getinfo" title="Permanent link">¶</a></h3>
-<p></p><div class="highlight"><pre><span></span><code>getInfo() -&gt; table
-</code></pre></div>
-Returns a table with information about the Blaze Burner.<p></p>
-<h4 id="properties">Properties<a class="headerlink" href="#properties" title="Permanent link">¶</a></h4>
+<hr />
+<h2 id="functions">Functions<a class="headerlink" href="#functions" title="Permanent link">&para;</a></h2>
+<h3 id="getinfo">getInfo<a class="headerlink" href="#getinfo" title="Permanent link">&para;</a></h3>
+<p><div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>getInfo() -&gt; table
+</span></code></pre></div>
+Returns a table with information about the Blaze Burner.</p>
+<h4 id="properties">Properties<a class="headerlink" href="#properties" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
 <tr>
@@ -3693,10 +3439,12 @@ Returns a table with information about the Blaze Burner.<p></p>
 </tr>
 </tbody>
 </table>
-<hr>
-<h2 id="changelogtrivia">Changelog/Trivia<a class="headerlink" href="#changelogtrivia" title="Permanent link">¶</a></h2>
-<p><strong>0.7.16</strong><br>
+<hr />
+<h2 id="changelogtrivia">Changelog/Trivia<a class="headerlink" href="#changelogtrivia" title="Permanent link">&para;</a></h2>
+<p><strong>0.7.16</strong><br />
 Added Create integration</p>
+
+
 
 
 
@@ -3717,9 +3465,9 @@ Added Create integration</p>
       
   <span class="md-source-file__fact">
     <span class="md-icon" title="Last update">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="May 14, 2025 21:05:31 UTC">May 14, 2025</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 27, 2026 22:22:27 UTC">December 27, 2026</span>
   </span>
 
     
@@ -3727,41 +3475,13 @@ Added Create integration</p>
       
   <span class="md-source-file__fact">
     <span class="md-icon" title="Created">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3z"></path></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
     </span>
     <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="February 5, 2023 14:28:54 UTC">February 5, 2023</span>
   </span>
 
     
     
-    
-      
-  <span class="md-source-file__fact">
-    
-      
-  <span class="md-icon" title="Contributors">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"></path></svg>
-  </span>
-  <span>GitHub</span>
-
-    
-    <nav>
-      
-        <a href="https://github.com/SirEndii" class="md-author" title="@SirEndii">
-          
-          <img src="https://avatars.githubusercontent.com/u/67484093?v=4&amp;size=72" alt="SirEndii">
-        </a>
-      
-        <a href="https://github.com/l3dotdev" class="md-author" title="@l3dotdev">
-          
-          <img src="https://avatars.githubusercontent.com/u/35655841?v=4&amp;size=72" alt="l3dotdev">
-        </a>
-      
-      
-      
-    </nav>
-  </span>
-
     
   </aside>
 
@@ -3770,43 +3490,61 @@ Added Create integration</p>
 
 
 <h2 id="__comments">Comments</h2>
-<!-- Insert generated snippet here -->
-<script src="https://giscus.app/client.js" data-repo="IntelligenceModding/AP-Docs-Comments" data-repo-id="R_kgDONsS8rA" data-category="Comments" data-category-id="DIC_kwDONsS8rM4CmJY_" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="1" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async>
+<script src="https://giscus.app/client.js"
+        data-repo="IntelligenceModding/AP-Docs-Comments"
+        data-repo-id="R_kgDONsS8rA"
+        data-category="Comments"
+        data-category-id="DIC_kwDONsS8rM4CmJY_"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="1"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
 </script>
-<!-- Synchronize Giscus theme with palette -->
+<!-- Synchronize Giscus theme with palette (compatible with navigation.instant) -->
 <script>
-    var giscus = document.querySelector("script[src*=giscus]")
-
-    // Set palette on initial load
-    var palette = __md_get("__palette")
-    if (palette && typeof palette.color === "object") {
-        var theme = palette.color.scheme === "slate"
-            ? "transparent_dark"
-            : "light"
-
-        // Instruct Giscus to set theme
-        giscus.setAttribute("data-theme", theme)
-    }
-
-    // Register event handlers after documented loaded
-    document.addEventListener("DOMContentLoaded", function() {
-        var ref = document.querySelector("[data-md-component=palette]")
-        ref.addEventListener("change", function() {
-            var palette = __md_get("__palette")
+    (function() {
+        function getGiscusTheme() {
+            var palette = __md_get("__palette");
             if (palette && typeof palette.color === "object") {
-                var theme = palette.color.scheme === "slate"
+                return palette.color.scheme === "slate"
                     ? "transparent_dark"
-                    : "light"
-
-                // Instruct Giscus to change theme
-                var frame = document.querySelector(".giscus-frame")
-                frame.contentWindow.postMessage(
-                    { giscus: { setConfig: { theme } } },
-                    "https://giscus.app"
-                )
+                    : "light";
             }
-        })
-    })
+            return "preferred_color_scheme";
+        }
+
+        var giscus = document.querySelector("script[src*=giscus]");
+        if (giscus) {
+            giscus.setAttribute("data-theme", getGiscusTheme());
+        }
+
+        function bindPaletteListener() {
+            var ref = document.querySelector("[data-md-component=palette]");
+            if (!ref || ref.dataset.giscusBound) return;
+            ref.dataset.giscusBound = "true";
+            ref.addEventListener("change", function() {
+                var frame = document.querySelector(".giscus-frame");
+                if (frame && frame.contentWindow) {
+                    frame.contentWindow.postMessage(
+                        { giscus: { setConfig: { theme: getGiscusTheme() } } },
+                        "https://giscus.app"
+                    );
+                }
+            });
+        }
+
+        if (typeof document$ !== "undefined") {
+            document$.subscribe(bindPaletteListener);
+        } else {
+            document.addEventListener("DOMContentLoaded", bindPaletteListener);
+        }
+    })();
 </script>
 
                 
@@ -3821,7 +3559,7 @@ Added Create integration</p>
         
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
   Back to top
 </button>
         
@@ -3831,13 +3569,13 @@ Added Create integration</p>
   
     
       
-      <nav class="md-footer__inner md-grid" aria-label="Footer">
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
           <a href="../blazeburner/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Blaze Burner">
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
             </div>
             <div class="md-footer__title">
               <span class="md-footer__direction">
@@ -3862,7 +3600,7 @@ Added Create integration</p>
             </div>
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </div>
           </a>
         
@@ -3875,8 +3613,8 @@ Added Create integration</p>
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -3892,7 +3630,7 @@ Added Create integration</p>
       
     
     <a href="https://github.com/IntelligenceModding/AdvancedPeripherals" target="_blank" rel="noopener" title="github.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"></path></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg>
     </a>
   
     
@@ -3903,7 +3641,7 @@ Added Create integration</p>
       
     
     <a href="https://www.youtube.com/@intelligencemodding4093" target="_blank" rel="noopener" title="www.youtube.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10 15 5.19-3L10 9zm11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73"></path></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10 15 5.19-3L10 9zm11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73"/></svg>
     </a>
   
     
@@ -3914,7 +3652,7 @@ Added Create integration</p>
       
     
     <a href="https://discord.intelligence-modding.de/" target="_blank" rel="noopener" title="discord.intelligence-modding.de" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"></path></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"/></svg>
     </a>
   
 </div>
@@ -3924,7 +3662,7 @@ Added Create integration</p>
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -3932,15 +3670,20 @@ Added Create integration</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.indexes", "navigation.tabs", "navigation.footer", "content.code.annotate", "content.code.copy", "content.action.edit", "content.action.view", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
-    
-    
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["navigation.instant","navigation.instant.prefetch","navigation.top","navigation.indexes","navigation.tabs","navigation.footer","toc.follow","search.suggest","search.highlight","content.tooltips","content.tabs.link","content.code.annotate","content.code.copy","content.action.edit","content.action.view","content.action.copy"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"latest","provider":"mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
-  
-<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
-document$.subscribe(()=>{ lightbox.reload(); });
-</script></body></html>
+  </body>
+</html>
