@@ -46,32 +46,45 @@ jobs:
           pip install poetry
           poetry install
 
+      - name: Inject Branch Name into Config
+        env:
+          SAFE_SOURCE: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ "$SAFE_SOURCE" = true ]; then
+            TARGET_BRANCH="$HEAD_REF"
+          else
+            TARGET_BRANCH="$BASE_REF"
+          fi
+          sed -i "s|BRANCH_NAME_HERE|${TARGET_BRANCH}|g" zensical.toml
+          grep -E "edit_uri" zensical.toml
+
       - name: Deploy Preview
         env:
-          MKDOCS_PLUGINS: false
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          EDIT_BRANCH_URI: edit/${{ github.head_ref }}/docs/
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          
+
           # Deploy to a version named 'pr/{number}'
           poetry run mike deploy --push --deploy-prefix pr ${{ github.event.number }}
-          
+
           echo "Preview available at: https://docs.advanced-peripherals.de/pr/${{ github.event.number }}/"
+
       - name: Post PR Comment
         uses: marocchino/sticky-pull-request-comment@v2
         with:
           header: documentation-preview
           message: |
             ## 📝 Documentation Preview Ready!
-            
+
             | Item | Details |
             | :--- | :--- |
             | **Status** | ✅ Deployed Successfully |
             | **Preview Link** | [View Documentation](https://docs.advanced-peripherals.de/pr/${{ github.event.number }}/) |
             | **Source Branch** | `${{ github.head_ref }}` |
             | **Version Alias** | `pr/${{ github.event.number }}` |
-            
+
             > [!NOTE]
             > The **Edit** buttons on this preview link directly to your branch. Changes made there will update this preview after a few minutes.

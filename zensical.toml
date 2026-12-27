@@ -1,0 +1,191 @@
+[project]
+site_name = "Advanced Peripherals"
+site_url = "https://docs.advanced-peripherals.de/"
+repo_url = "https://github.com/IntelligenceModding/Advanced-Peripherals-Documentation"
+repo_name = "IntelligenceModding/Advanced-Peripherals-Documentation"
+edit_uri = "edit/BRANCH_NAME_HERE/docs/"
+
+extra_css = [
+  "extra.css",
+]
+
+extra_javascript = [
+  "javascripts/mathjax.js",
+  "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
+]
+
+nav = [
+  { "Home" = "index.md" },
+  { "Guides" = [
+    { "Disabled Peripherals" = "guides/disabled_peripherals.md" },
+    { "Lua Objects" = "guides/objects.md" },
+    { "Item and Fluid Filters" = "guides/filters.md" },
+    { "Cooldowns and Fuel consumption" = "guides/cooldowns_and_fuel_consumption.md" },
+    { "Storage System Functions" = "guides/storage_system_functions.md" },
+    { "How to: report a bug or request a feature" = "guides/how_to_report.md" },
+  ] },
+  { "Peripherals" = [
+    { "Chat Box" = "peripherals/chat_box.md" },
+    { "Energy Detector" = "peripherals/energy_detector.md" },
+    { "Environment Detector" = "peripherals/environment_detector.md" },
+    { "Player Detector" = "peripherals/player_detector.md" },
+    { "Inventory Manager" = "peripherals/inventory_manager.md" },
+    { "NBT Storage" = "peripherals/nbt_storage.md" },
+    { "Block Reader" = "peripherals/block_reader.md" },
+    { "Geo Scanner" = "peripherals/geo_scanner.md" },
+    { "Redstone Integrator" = "peripherals/redstone_integrator.md" },
+    { "AR Controller" = "peripherals/ar_controller.md" },
+    { "ME Bridge" = "peripherals/me_bridge.md" },
+    { "RS Bridge" = "peripherals/rs_bridge.md" },
+    { "Colony Integrator" = "peripherals/colony_integrator.md" },
+  ] },
+  { "Turtles" = [
+    { "Chatty Turtle" = "turtles/chatty_turtle.md" },
+    { "Chunky Turtle" = "turtles/chunky_turtle.md" },
+    { "Environment Turtle" = "turtles/environment_turtle.md" },
+    { "Player Turtle" = "turtles/player_turtle.md" },
+    { "Geoscanning Turtle" = "turtles/geo_scanner_turtle.md" },
+    { "Metaphysics" = [
+      { "Weak Automata" = "turtles/metaphysics/weak_automata.md" },
+      { "Husbandry Automata" = "turtles/metaphysics/husbandry_automata.md" },
+      { "End Automata" = "turtles/metaphysics/end_automata.md" },
+      { "Overpowered Automata" = "turtles/metaphysics/overpowered_automata.md" },
+    ] },
+  ] },
+  { "Items" = [
+    { "AR Goggles" = "items/ar_goggles.md" },
+    { "Chunk Controller" = "items/chunk_controller.md" },
+    { "Computer Tool" = "items/computer_tool.md" },
+    { "Memory Card" = "items/memory_card.md" },
+    { "Pocket Computers" = "items/pocket_computer.md" },
+  ] },
+  { "Mod Integrations" = [
+    "integrations/index.md",
+    { "Minecraft" = [
+      { "Beacon" = "integrations/minecraft/beacon.md" },
+      { "Note Block" = "integrations/minecraft/noteblock.md" },
+    ] },
+    { "Botania" = [
+      { "Flowers" = "integrations/botania/flowers.md" },
+      { "Mana Pool" = "integrations/botania/pool.md" },
+      { "Mana Spreader" = "integrations/botania/spreader.md" },
+    ] },
+    { "Create" = [
+      { "Basin" = "integrations/create/basin.md" },
+      { "Blaze Burner" = "integrations/create/blazeburner.md" },
+      { "Fluid Tank" = "integrations/create/fluidtank.md" },
+      { "Mechanical Mixer" = "integrations/create/mechanicalmixer.md" },
+      { "Blocks with Scroll Behaviour" = "integrations/create/scrollbehaviour.md" },
+    ] },
+    { "Draconic Evolution" = [
+      "integrations/draconic_evolution/index.md",
+    ] },
+    { "Immersive Engineering" = [
+      { "Redstone Wire Connector" = "integrations/immersive_engineering/connector.md" },
+      { "Redstone Probe" = "integrations/immersive_engineering/probe.md" },
+    ] },
+    { "Integrated Dynamics" = [
+      { "Variable Store" = "integrations/integrated_dynamics/variable_store.md" },
+    ] },
+    { "Mekanism" = [
+      "integrations/mekanism/index.md",
+    ] },
+    { "Powah" = [
+      { "Energy cell" = "integrations/powah/energy_cell.md" },
+      { "Furnator" = "integrations/powah/furnator.md" },
+      { "Magmator" = "integrations/powah/magmator.md" },
+      { "Reactor" = "integrations/powah/reactor.md" },
+      { "Solar panel" = "integrations/powah/solar_panel.md" },
+      { "Thermo generator" = "integrations/powah/thermo_generator.md" },
+    ] },
+    { "Storage Drawers" = [
+      { "Drawer" = "integrations/storage_drawers/drawer.md" },
+    ] },
+  ] },
+  { "Changelogs" = [
+    { "Changelog 0.7.24r" = "changelogs/0.7.24r.md" },
+    { "Changelog 0.7r" = "changelogs/0.7r.md" },
+  ] },
+]
+
+[project.theme]
+variant = "modern"
+language = "en"
+custom_dir = "overrides"
+features = [
+  "navigation.top",
+  "navigation.indexes",
+  "navigation.tabs",
+  "navigation.footer",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.action.edit",
+  "content.action.view",
+  "content.tabs.link",
+]
+
+[project.theme.icon]
+edit = "material/file-edit-outline"
+view = "material/file-eye-outline"
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "blue"
+toggle.icon = "material/weather-sunny"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "blue"
+toggle.icon = "material/weather-night"
+toggle.name = "Switch to dark mode"
+
+[project.plugins.search]
+
+[project.plugins.glightbox]
+
+[project.plugins.exclude]
+glob = [
+  "blog/**",
+]
+
+[project.plugins.git-revision-date-localized]
+enable_creation_date = true
+type = "date"
+fallback_to_build_date = true
+
+[project.plugins.mike]
+
+[project.extra.version]
+provider = "mike"
+
+[[project.extra.social]]
+icon = "material/github"
+link = "https://github.com/IntelligenceModding/AdvancedPeripherals"
+
+[[project.extra.social]]
+icon = "material/youtube"
+link = "https://www.youtube.com/@intelligencemodding4093"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/discord"
+link = "https://discord.intelligence-modding.de/"
+
+[project.markdown_extensions]
+tables = {}
+md_in_html = {}
+def_list = {}
+attr_list = {}
+admonition = {}
+footnotes = {}
+toc.permalink = true
+pymdownx.arithmatex.generic = true
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
