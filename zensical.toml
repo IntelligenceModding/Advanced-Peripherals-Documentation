@@ -1,5 +1,6 @@
 [project]
 site_name = "Advanced Peripherals"
+site_description = "Documentation for Advanced Peripherals, a CC:Tweaked addon mod for Minecraft."
 site_url = "https://docs.advanced-peripherals.de/"
 repo_url = "https://github.com/IntelligenceModding/Advanced-Peripherals-Documentation"
 repo_name = "IntelligenceModding/Advanced-Peripherals-Documentation"
@@ -113,15 +114,22 @@ variant = "modern"
 language = "en"
 custom_dir = "overrides"
 features = [
+  "navigation.instant",
+  "navigation.instant.prefetch",
   "navigation.top",
   "navigation.indexes",
   "navigation.tabs",
   "navigation.footer",
+  "toc.follow",
+  "search.suggest",
+  "search.highlight",
+  "content.tooltips",
+  "content.tabs.link",
   "content.code.annotate",
   "content.code.copy",
   "content.action.edit",
   "content.action.view",
-  "content.tabs.link",
+  "content.action.copy",
 ]
 
 [project.theme.icon]
@@ -153,11 +161,31 @@ glob = [
 enable_creation_date = true
 type = "date"
 fallback_to_build_date = true
+strict = false
+
+[project.plugins.meta-descriptions]
+trim = true
+fallback_if_short = true
+
+[project.plugins.social]
+
+[project.plugins.llmstxt]
+markdown_description = "Reference documentation for Advanced Peripherals 0.7 blocks, turtle upgrades, items, and mod integrations for CC:Tweaked."
+full_output = "llms-full.txt"
+
+[project.plugins.llmstxt.sections]
+Guides = ["guides/*.md"]
+Peripherals = ["peripherals/*.md"]
+Turtles = ["turtles/*.md", "turtles/metaphysics/*.md"]
+Items = ["items/*.md"]
+"Mod Integrations" = ["integrations/**/*.md"]
+Changelogs = ["changelogs/*.md"]
 
 [project.plugins.mike]
 
 [project.extra.version]
 provider = "mike"
+default = "latest"
 
 [[project.extra.social]]
 icon = "material/github"

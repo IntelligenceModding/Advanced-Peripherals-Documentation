@@ -1,6 +1,5 @@
 {% if page.meta.comments %}
 <h2 id="__comments">{{ lang.t("meta.comments") }}</h2>
-<!-- Insert generated snippet here -->
 <script src="https://giscus.app/client.js"
         data-repo="IntelligenceModding/AP-Docs-Comments"
         data-repo-id="R_kgDONsS8rA"
@@ -17,39 +16,44 @@
         crossorigin="anonymous"
         async>
 </script>
-<!-- Synchronize Giscus theme with palette -->
+<!-- Synchronize Giscus theme with palette (compatible with navigation.instant) -->
 <script>
-    var giscus = document.querySelector("script[src*=giscus]")
-
-    // Set palette on initial load
-    var palette = __md_get("__palette")
-    if (palette && typeof palette.color === "object") {
-        var theme = palette.color.scheme === "slate"
-            ? "transparent_dark"
-            : "light"
-
-        // Instruct Giscus to set theme
-        giscus.setAttribute("data-theme", theme)
-    }
-
-    // Register event handlers after documented loaded
-    document.addEventListener("DOMContentLoaded", function() {
-        var ref = document.querySelector("[data-md-component=palette]")
-        ref.addEventListener("change", function() {
-            var palette = __md_get("__palette")
+    (function() {
+        function getGiscusTheme() {
+            var palette = __md_get("__palette");
             if (palette && typeof palette.color === "object") {
-                var theme = palette.color.scheme === "slate"
+                return palette.color.scheme === "slate"
                     ? "transparent_dark"
-                    : "light"
-
-                // Instruct Giscus to change theme
-                var frame = document.querySelector(".giscus-frame")
-                frame.contentWindow.postMessage(
-                    { giscus: { setConfig: { theme } } },
-                    "https://giscus.app"
-                )
+                    : "light";
             }
-        })
-    })
+            return "preferred_color_scheme";
+        }
+
+        var giscus = document.querySelector("script[src*=giscus]");
+        if (giscus) {
+            giscus.setAttribute("data-theme", getGiscusTheme());
+        }
+
+        function bindPaletteListener() {
+            var ref = document.querySelector("[data-md-component=palette]");
+            if (!ref || ref.dataset.giscusBound) return;
+            ref.dataset.giscusBound = "true";
+            ref.addEventListener("change", function() {
+                var frame = document.querySelector(".giscus-frame");
+                if (frame && frame.contentWindow) {
+                    frame.contentWindow.postMessage(
+                        { giscus: { setConfig: { theme: getGiscusTheme() } } },
+                        "https://giscus.app"
+                    );
+                }
+            });
+        }
+
+        if (typeof document$ !== "undefined") {
+            document$.subscribe(bindPaletteListener);
+        } else {
+            document.addEventListener("DOMContentLoaded", bindPaletteListener);
+        }
+    })();
 </script>
 {% endif %}

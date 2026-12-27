@@ -60,6 +60,9 @@ jobs:
           sed -i "s|BRANCH_NAME_HERE|${TARGET_BRANCH}|g" zensical.toml
           grep -E "edit_uri" zensical.toml
 
+      - name: Strict Build Check
+        run: poetry run zensical build --clean --strict
+
       - name: Deploy Preview
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
