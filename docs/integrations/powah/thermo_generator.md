@@ -25,17 +25,9 @@ The Thermo Generator is block from Powah to generate power from an appropriate h
 
 ## Functions
 
-### getName
+### getStoredEnergy
 ```
-getName() -> string
-```
-Returns the name of the peripheral
-
----
-
-### getEnergy
-```
-getEnergy() -> number
+getStoredEnergy() -> number
 ```
 Returns the quantity of stored energy inside the Thermo Generator.
 
@@ -49,11 +41,11 @@ Returns the maximum quantity of storable energy inside the Thermo Generator.
 
 ---
 
-### getCoolantInTank
+### getCoolantTank
 ```
-getCoolantInTank() -> number
+getCoolantTank() -> table | nil
 ```
-Returns the stored quantity of coolant inside the Thermo Generator tank.
+Returns a [Fluid Stack](../../guides/lua_objects.md#fluid-stack) table for the coolant inside the Thermo Generator tank, or `nil` if empty.
 
 ---
 

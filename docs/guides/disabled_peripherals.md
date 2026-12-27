@@ -4,7 +4,7 @@ comments: true
 
 # Disabled Peripherals
 
-Peripherals can be disabled in the configuration file of AP in `{minecraft_folder}/config/Advancedperipherals/peripherals.toml`.
+Peripherals can be disabled in the server configuration file of AP at `{world_folder}/serverconfig/Advancedperipherals/peripherals.toml` (or `{minecraft_folder}/defaultconfigs/Advancedperipherals/peripherals.toml` for new worlds; automata cores are configured in `metaphysics.toml` in the same folder).
 
 When disabled, these peripherals can still be wrapped but all the functions throw a LuaException. Besides that, you can now find a new function called `peripheralDisabled`.
 You can simply check in your script if a connected peripheral is disabled via the following example.

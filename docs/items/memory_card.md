@@ -5,13 +5,13 @@ comments: true
 # Memory Card
 
 !!! picture inline end
-    ![!Image of the Chunk Controller item](../img/previews/memory_card.png){ align=right }
+    ![!Image of the Memory Card item](../img/previews/memory_card.png){ align=right }
 
-The Memory Card can be used in combination with the Inventory Manager to manipulate with the player's inventory.  
-See the [Inventory Manager](../peripherals/inventory_manager.md) documenation for more info.
+The Memory Card can be used in combination with the Inventory Manager to manipulate the player's inventory.  
+See the [Inventory Manager](../peripherals/inventory_manager.md) documentation for more info.
 
 !!! hint
-    Right click with the Memory Card in your hand to assign it to yourself to the card.
+    Right-click with the Memory Card in your hand to bind it to yourself. Right-clicking again while already bound clears the owner.
 
 <p class="picture-spacing" style="--ps:0.05rem;"></p>
 

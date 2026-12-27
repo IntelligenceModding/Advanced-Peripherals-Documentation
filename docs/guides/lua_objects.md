@@ -9,7 +9,7 @@ Base item properties:
 | Property | Type | Description |
 |----------|------|-------------|
 | name | string | Registry key of the item |
-| tags | table | List of item tags |
+| tags | table | Map of item tags (`{ ["<registry>/<tag>"] = true }`) |
 
 ## Item Stack
 Represents a specific amount of an item with additional properties. Includes all Item properties plus:
@@ -17,13 +17,13 @@ Represents a specific amount of an item with additional properties. Includes all
 | Property | Type | Description |
 |----------|------|-------------|
 | name | string | Registry key of the item |
-| tags | table | List of item tags |
+| tags | table | Map of item tags (`{ ["<registry>/<tag>"] = true }`) |
 | count | number | Amount of items in the stack |
 | displayName | string | Display name of the item |
 | maxStackSize | number | Maximum stack size |
 | prototype | table | default component data |
 | components | table | component data |
-| nbt | string | CC: T compatible NBT hash of component data |
+| nbt | string \| nil | CC: T compatible NBT hash of component data (or `nil` if empty) |
 | slot | number | (Optional) Slot number when in inventory |
 
 ## Fluid
@@ -32,7 +32,7 @@ Base fluid properties:
 | Property | Type | Description |
 |----------|------|-------------|
 | name | string | Registry key of the fluid |
-| tags | table | List of fluid tags |
+| tags | table | Map of fluid tags (`{ ["<registry>/<tag>"] = true }`) |
 
 ## Fluid Stack
 Represents a specific amount of fluid with additional properties. Includes all Fluid properties plus:
@@ -40,12 +40,12 @@ Represents a specific amount of fluid with additional properties. Includes all F
 | Property | Type | Description |
 |----------|------|-------------|
 | name | string | Registry key of the fluid |
-| tags | table | List of fluid tags |
+| tags | table | Map of fluid tags (`{ ["<registry>/<tag>"] = true }`) |
 | count | number | Amount of fluid |
 | displayName | string | Display name of the fluid |
-| fluidType | table | [FluidType properties](#fluid-type) |
+| type | table | [FluidType properties](#fluid-type) |
 | components | table | component data |
-| nbt | string | CC: T compatible NBT hash of component data |
+| nbt | string \| nil | CC: T compatible NBT hash of component data (or `nil` if empty) |
 
 ## Fluid Type
 | Property | Type | Description |
@@ -67,9 +67,9 @@ Base chemical properties:
 | Property | Type | Description |
 |----------|------|-------------|
 | name | string | Registry key of the chemical |
-| tags | table | List of chemical tags |
+| tags | table | Map of chemical tags (`{ ["<registry>/<tag>"] = true }`) |
 | isGaseous | boolean | Whether the chemical is gaseous |
-| radioactivity | number | Radioactivity level of the chemical |
+| radioactivity | boolean | Whether the chemical is radioactive |
 
 ## Mekanism Chemical Stack
 Represents a specific amount of chemical with additional properties. Includes all Chemical properties plus:
@@ -99,7 +99,7 @@ Represents a specific amount of chemical with additional properties. Includes al
 | dimension | string | Entity dimension ID |
 | tags | table | Entity tags |
 | category | string | Entity category |
-| canBurn | boolean | Whether entity can burn |
+| canBurn | boolean | Whether the entity is fire-immune (`entity.fireImmune()`, i.e. `true` means it **cannot** burn) |
 | canFreeze | boolean | Whether entity can freeze |
 | isGlowing | boolean | Whether entity is glowing |
 | isUnderWater | boolean | Whether entity is underwater |
@@ -109,22 +109,22 @@ Represents a specific amount of chemical with additional properties. Includes al
 | airSupply | number | Air supply left in the entity |
 | maxAirSupply | number | Maximum air supply the entity may have |
 | passengers | table | Passenger UUID list |
+| dx | number | Velocity on the X-axis |
+| dy | number | Velocity on the Y-axis |
+| dz | number | Velocity on the Z-axis |
 
 ### Extra Position Info
 
-On applicable peripherals, entity may also contains position data
+On applicable peripherals, entity may also contain position data (relative to the peripheral on scanners like Environment Detector, or world coordinates on Player Detector / Smart Glasses `getOwner`)
 
 | Property | Type | Description |
 |----------|------|-------------|
-| x | number | world position on the X-axis |
-| y | number | world position on the Y-axis |
-| z | number | world position on the Z-axis |
-| f | number | relative position about the peripheral's front direction |
-| r | number | relative position about the peripheral's right direction |
-| u | number | relative position about the peripheral's up direction |
-| dx | number | speed on the X-axis |
-| dy | number | speed on the Y-axis |
-| dz | number | speed on the Z-axis |
+| x | number | Position on the X-axis (relative by default; world coordinate on Player Detector / `getOwner`) |
+| y | number | Position on the Y-axis (relative by default; world coordinate on Player Detector / `getOwner`) |
+| z | number | Position on the Z-axis (relative by default; world coordinate on Player Detector / `getOwner`) |
+| f | number | Relative position along the peripheral's front direction |
+| r | number | Relative position along the peripheral's right direction |
+| u | number | Relative position along the peripheral's up direction |
 
 ## Living Entity
 Inherits all properties from [Entity](#entity)
@@ -139,8 +139,8 @@ Inherits all properties from [Entity](#entity)
 
 | Property | Type | Description |
 |----------|------|-------------|
-| lastDamageSource | string | Last damage source (or nil) |
-| effect | table | Effects on the entity |
+| lastDamageSource | string \| nil | Last damage source (or `nil`) |
+| effects | table | Active effects on the entity (map of effect key to `{ name, duration, amplifier }`) |
 
 ## Mob
 Inherits all properties from [Living Entity](#living-entity)
@@ -176,8 +176,8 @@ Inherits all properties from [Living Entity](#living-entity)
 | Property | Type | Description |
 |----------|------|-------------|
 | inventory | table | Player's inventory |
-| respawnPosition | number | The respawn position of the player |
-| respawnDimension | number | The respawn dimension of the player |
+| respawnPosition | table \| nil | The respawn [position](#position) (`{ x, y, z }`) of the player, or `nil` |
+| respawnDimension | string | The respawn dimension registry ID of the player |
 | respawnAngle | number | The respawn angle of the player in degrees |
 
 ## Block State
@@ -187,7 +187,7 @@ Represents a block and its state
 |----------|------|-------------|
 | name | string | The registry id of the block |
 | item | string \| nil | The item used to build the block |
-| tags | table | The tags on the block |
+| tags | table | Map of block tags (`{ ["<registry>/<tag>"] = true }`) |
 | state | table | The states of the block |
 
 ## Position
@@ -205,4 +205,4 @@ Entity team information
 | Property | Type | Description |
 |----------|------|-------------|
 | name | string | Team name |
-| color | number | Team color in 0xRRGGBB format |
+| color | number \| nil | Team color in 0xRRGGBB format, or `nil` |

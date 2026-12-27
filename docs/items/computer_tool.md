@@ -5,9 +5,9 @@ comments: true
 # Computer Tool
 
 !!! picture inline end
-    ![!Image of the Chunk Controller item](../img/previews/computer_tool.png){ align=right }
+    ![!Image of the Computer Tool item](../img/previews/computer_tool.png){ align=right }
 
-The Computer Tool is a tool to open GUI's from the mod blocks.
+The Computer Tool is a tool to open GUIs from the mod blocks.
 
 !!! note
     Currently the Computer Tool is useless.

@@ -45,6 +45,26 @@ Returns the maximum amount of possible stored fuel.
 
 ---
 
+### getFuelConsumptionRate
+```
+getFuelConsumptionRate() -> number
+```
+
+Returns the current fuel consumption rate.
+
+---
+
+### setFuelConsumptionRate
+```
+setFuelConsumptionRate(rate: number) -> true | (nil, string)
+```
+
+Sets the fuel consumption rate. Higher rates reduce operation cooldowns at the cost of higher fuel consumption. See [Cooldowns and Fuel consumption](../guides/cooldowns_and_fuel_consumption.md).
+
+Returns `true` on success, or `nil` and an error message.
+
+---
+
 ### scanBlocks
 ```
 scanBlocks(radius: number) -> table | (nil, string)
@@ -54,11 +74,12 @@ Returns a list of data about all blocks in the radius. Or if the scan fails it r
 
 #### Block Properties
 
-| block          | Description                         |
-| -------------- | ----------------------------------- |
-| name: `string` | The registry name of the block      |
-| tags: `table`  | A list of block tags                |
-| state: `table` | The block states                    |
+| block               | Description                                |
+| ------------------- | ------------------------------------------ |
+| name: `string`      | The registry name of the block             |
+| item: `string?`     | The registry name of the block's item      |
+| tags: `table`       | A map of block tags (`{ [tag] = true }`)   |
+| state: `table`      | The block states                           |
 | x: `number`    | The block's relative x coordinate   |
 | y: `number`    | The block's relative y coordinate   |
 | z: `number`    | The block's relative z coordinate   |

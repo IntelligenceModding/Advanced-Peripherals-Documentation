@@ -7,12 +7,14 @@ comments: true
 !!! picture inline end
     ![!Image of the Smart Glasses item](../img/previews/smart_glasses.png){ align=right }
 
-The Smart Glasses can be used as an advanced pocket computer worn on the head,
-equipped with most peripherials and various [modules](../modules/index.md)!
+The Smart Glasses (and Netherite Smart Glasses) can be used as an advanced pocket computer worn on the head (helmet slot or Curios head slot),
+equipped with up to 5 peripherals and 6 [modules](../modules/index.md)!
 
-You can access Smart Glasses worn on the head via a [Smart Glasses Interface](./smart_glasses_interface.md).
+You can open Smart Glasses while holding them (Sneak + Right-Click), or access Smart Glasses worn on the head via a [Smart Glasses Interface](./smart_glasses_interface.md).  
+Use the built-in `glasses_modules` program to inspect installed modules, or access them in Lua via `smartglasses.modules`.  
+When combined with a [Smart Chestplate](./smart_chestplate.md), `smartglasses` also exposes programmable Smart Hand APIs.
 
-`smartglasses` API exists and only exists on Smart Glasses. You may use it to detect if your script is currently running on a Smart Glasses.
+The `smartglasses` API exists and only exists on Smart Glasses. You may use it to detect if your script is currently running on Smart Glasses.
 
 ---
 
@@ -32,7 +34,7 @@ check if the Smart Glasses is currently on an entity's head.
 getOwner() -> table | nil
 ```
 
-returns the wearer's entity data if the Smart Glasses currently have one.
+Returns the wearer's [entity](../guides/lua_objects.md#entity) data if the Smart Glasses currently have one, or `nil`.
 
 ---
 

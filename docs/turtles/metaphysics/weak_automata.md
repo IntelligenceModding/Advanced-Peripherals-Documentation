@@ -21,9 +21,9 @@ Weak automata is a turtle with a Weak Mechanic Soul upgrade. It has several diff
 
 <center markdown>
 
-| Peripheral Name | Interfaces with | Has events | Introduced in |
-| --------------- | --------------- | ---------- | ------------- |
-| weak_automata   | World           | No         | 0.7r          |
+| Peripheral Name         | Interfaces with | Has events | Introduced in |
+| ----------------------- | --------------- | ---------- | ------------- |
+| weak_automata, automata | World           | No         | 0.7r          |
 
 </center>
 
@@ -39,9 +39,9 @@ Returns the number of fuel points stored in the turtle.
 
 ---
 
-### getFuelMaxLevel
+### getMaxFuelLevel
 ```
-getFuelMaxLevel() -> number
+getMaxFuelLevel() -> number
 ```
 Returns the maximum amount of fuel points that the turtle can store.
 
@@ -65,35 +65,11 @@ Returns true if the consumption rate was successfully set, or nil and an error m
 
 ---
 
-### getDigCooldown
-```
-getDigCooldown() -> number
-```
-Returns the current cooldown for dig operations.
-
----
-
-### getSuckCooldown
-```
-getSuckCooldown() -> number
-```
-Returns the current cooldown for item collection operations.
-
----
-
-### getUseOnBlockCooldown
-```
-getUseOnBlockCooldown() -> number
-```
-Returns the current cooldown for block interaction operations.
-
----
-
 ### getConfiguration
 ```
 getConfiguration() -> table
 ```
-Returns the configuration values for this automata.
+Returns the configuration values for this automata, including the `operations` table where each operation exposes `getCooldown()` and `getCost(...)`.
 
 ---
 
@@ -107,8 +83,8 @@ Returns a table containing information about the block infront of the turtle or 
 
 | name  | type            | Description                                                                                      | Default |
 | ----- | --------------- | ------------------------------------------------------------------------------------------------ | ------- |
-| pitch | `number | nil`  | Relative pitch degrees, negative means to turn left, positive means to turn right                | `0`     |
-| yaw   | `number | nil`  | Relative yaw degrees, negative means to look up, positive means to look down                     | `0`     |
+| pitch | `number | nil`  | Relative pitch degrees, negative means to look up, positive means to look down                   | `0`     |
+| yaw   | `number | nil`  | Relative yaw degrees, negative means to turn left, positive means to turn right                  | `0`     |
 
 ---
 
@@ -123,64 +99,69 @@ Returns a table containing information about the entity infront of the turtle or
 
 | name  | type            | Description                                                                                      | Default |
 | ----- | --------------- | ------------------------------------------------------------------------------------------------ | ------- |
-| pitch | `number | nil`  | Relative pitch degrees, negative means to turn left, positive means to turn right                | `0`     |
-| yaw   | `number | nil`  | Relative yaw degrees, negative means to look up, positive means to look down                     | `0`     |
+| pitch | `number | nil`  | Relative pitch degrees, negative means to look up, positive means to look down                   | `0`     |
+| yaw   | `number | nil`  | Relative yaw degrees, negative means to turn left, positive means to turn right                  | `0`     |
 
 ---
 
 ### digBlock
 ```
-digBlock(options: table | nil) -> boolean, string
+digBlock(options: table | nil) -> (boolean, string) | (nil, string)
 ```
-Tries to dig the block that the turtle is looking at with the current item. It returns true if it successfully mines the block or nil and an error message.
+Tries to dig the block that the turtle is looking at with the current item. Returns `true` and the result message if it successfully mines the block, `false` and a reason string if digging fails, or `nil` and an error message if the operation cannot run (e.g. cooldown or insufficient fuel).
 
 #### `options` properties
 
 | name  | type            | Description                                                                                      | Default |
 | ----- | --------------- | ------------------------------------------------------------------------------------------------ | ------- |
-| pitch | `number | nil`  | Relative pitch degrees, negative means to turn left, positive means to turn right                | `0`     |
-| yaw   | `number | nil`  | Relative yaw degrees, negative means to look up, positive means to look down                     | `0`     |
+| pitch | `number | nil`  | Relative pitch degrees, negative means to look up, positive means to look down                   | `0`     |
+| yaw   | `number | nil`  | Relative yaw degrees, negative means to turn left, positive means to turn right                  | `0`     |
 | sneak | `boolean | nil` | Sneak while digging (default `false`)                                                            | `false` |
 
 ---
 
 ### useOnBlock
 ```
-useOnBlock(options: table | nil) -> boolean, string
+useOnBlock(options: table | nil) -> (boolean, string) | (nil, string)
 ```
-Tries to interact with the block that the turtle is looking at with the current item. It returns true if it successfully interacts with the block or nil and an error message.
+Tries to interact with the block that the turtle is looking at with the current item. Returns `true` and the interaction result if the action was consumed, `false` and the interaction result otherwise, or `nil` and an error message if the operation fails.
 
 #### `options` properties
 
 | name  | type            | Description                                                                                      | Default |
 | ----- | --------------- | ------------------------------------------------------------------------------------------------ | ------- |
-| pitch | `number | nil`  | Relative pitch degrees, negative means to turn left, positive means to turn right                | `0`     |
-| yaw   | `number | nil`  | Relative yaw degrees, negative means to look up, positive means to look down                     | `0`     |
+| pitch | `number | nil`  | Relative pitch degrees, negative means to look up, positive means to look down                   | `0`     |
+| yaw   | `number | nil`  | Relative yaw degrees, negative means to turn left, positive means to turn right                  | `0`     |
 | sneak | `boolean | nil` | Sneak while using (default `false`)                                                              | `false` |
 
 ---
 
 ### updateBlock
 ```
-updateBlock(options: table) -> boolean, string
+updateBlock(options: table) -> (boolean, string) | (nil, string)
 ```
-Tries to update the text of the sign that the turtle is looking at with the `options.text` property
+
+!!! warning "Requirement"
+    Requires compass to be equipped as another peripheral.
+
+Tries to update the text of the sign that the turtle is looking at using `options.text` and/or `options.backText`. Returns `true` on success, `false` and a reason string if the update fails, or `nil` and an error message if the operation fails.
 
 #### `options` properties
 
-| name  | type            | Description                                                                                      | Default |
-| ----- | --------------- | ------------------------------------------------------------------------------------------------ | ------- |
-| pitch | `number | nil`  | Relative pitch degrees, negative means to turn left, positive means to turn right                | `0`     |
-| yaw   | `number | nil`  | Relative yaw degrees, negative means to look up, positive means to look down                     | `0`     |
-| text  | `string`        | The text to apply to the sign                                                                    |         |
+| name     | type           | Description                                                                     | Default |
+| -------- | -------------- | ------------------------------------------------------------------------------- | ------- |
+| pitch    | `number | nil` | Relative pitch degrees, negative means to look up, positive means to look down  | `0`     |
+| yaw      | `number | nil` | Relative yaw degrees, negative means to turn left, positive means to turn right | `0`     |
+| text     | `string | nil` | The text to apply to the front side of the sign                                 |         |
+| backText | `string | nil` | The text to apply to the back side of the sign                                  |         |
 
 ---
 
 ### scanItems
 ```
-scanItems() -> table | nil, string
+scanItems() -> table
 ```
-Returns a list of items that are around the turtle or nil and an error message if it fails.
+Returns a list of items that are around the turtle.
 
 ---
 
@@ -204,32 +185,32 @@ Returns true if it successfully collects items or nil and an error message.
 
 ### feedSoul
 ```
-feedSoul() -> (true | nil), string
+feedSoul() -> (boolean, string) | (nil, string)
 ```
-Tries to feed the entity that is in front of the turtle to the mechanic soul upgrade in the the turtle's selected slot.  
-Returns true and the interaction result as a string or if it fails nil and an error message.
+Tries to feed the entity that is in front of the turtle to the mechanic soul upgrade in the turtle's selected slot.  
+Returns `true` and the interaction result as a string on success, `false` and a reason string if feeding fails, or `nil` and an error message if the operation fails.
 
 ---
 
 ### chargeTurtle
 ```
-chargeTurtle([fuel: number]) -> number | nil, string
+chargeTurtle([fuel: number]) -> (true, number) | false | (nil, string)
 ```
 Tries to fuel the turtle using an energy cell in the turtle's inventory. The `fuel` argument limits the amount of fuel it will try to gain.  
-Returns the amount of fuel points gained or nil and an error message.
+Returns `true` and the amount of fuel points gained on success, `false` if no fuel could be gained, or `nil` and an error message if the operation fails.
 
 ---
 
 ### placeBlock
 ```
-placeBlock(options: table) -> true | nil, string
+placeBlock(options: table) -> true | (false | nil, string)
 ```
 
 !!! warning "Requirement"
     Requires compass to be equipped as another peripheral.
 
 Place the selected block with front, top, and anchor direction.  
-Returns true if it successfully placed block or nil and an error message.
+Returns `true` if it successfully placed the block, `false` and an error message (e.g. `"COMPASS_NOT_EQUIPPED"`), or `nil` and an error message if the operation fails.
 
 #### `options` properties
 
@@ -251,8 +232,8 @@ Returns true if it successfully placed block or nil and an error message.
 isOnShip() -> boolean
 ```
 
-!!! warning "Requirement"
-    Requires Valkyrien Skies to be installed.
+!!! warning "Currently Disabled on 1.21.1"
+    Requires Valkyrien Skies to be installed. Valkyrien Skies integration is currently disabled in 0.8 (1.21.1).
 
 Returns `true` if turtle is on an assembled ship, `false` otherwise.
 
@@ -263,8 +244,8 @@ Returns `true` if turtle is on an assembled ship, `false` otherwise.
 getCurrentShip() -> table | nil
 ```
 
-!!! warning "Requirement"
-    Requires Valkyrien Skies to be installed.
+!!! warning "Currently Disabled on 1.21.1"
+    Requires Valkyrien Skies to be installed. Valkyrien Skies integration is currently disabled in 0.8 (1.21.1).
 
 Returns a table contains current ship's information, or `nil` if the turtle is not on a ship.
 
@@ -275,8 +256,8 @@ Returns a table contains current ship's information, or `nil` if the turtle is n
 canMountToShip() -> table | nil
 ```
 
-!!! warning "Requirement"
-    Requires Valkyrien Skies to be installed.
+!!! warning "Currently Disabled on 1.21.1"
+    Requires Valkyrien Skies to be installed. Valkyrien Skies integration is currently disabled in 0.8 (1.21.1).
 
 Returns a table contains mountable ships' slugs, or `nil` if no ship is found.
 
@@ -287,8 +268,8 @@ Returns a table contains mountable ships' slugs, or `nil` if no ship is found.
 mountToShip(slug: string | nil) -> true | false, string
 ```
 
-!!! warning "Requirement"
-    Requires Valkyrien Skies to be installed.
+!!! warning "Currently Disabled on 1.21.1"
+    Requires Valkyrien Skies to be installed. Valkyrien Skies integration is currently disabled in 0.8 (1.21.1).
 
 Mount to a ship with given slug. Or chose a random one if no slug is provided.
 Returns `true` if mount is succeed. Or `false` and an error message.

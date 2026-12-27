@@ -7,8 +7,12 @@ comments: true
 !!! picture inline end
     ![!Image of the Hotkey Module item](../img/previews/hotkey_module.png){ align=right }
 
-The Hotkey Module can listen to the hotkey that players bound in their client.  
-Hotkey is configurable at player's client.
+The Hotkey Module listens to the glasses hotkey that players bind in their client settings (default: `G`).  
+This module has no module-specific functions (only the common [`getId()`](./index.md#getid) and [`getAlias()`](./index.md#getalias) methods).
+
+| Module ID | Alias |
+| --------- | ----- |
+| `advancedperipherals:hotkey` | `nil` |
 
 ---
 
@@ -16,7 +20,7 @@ Hotkey is configurable at player's client.
 
 ### glasses_key_pressed
 
-Fires when the player pressed the hotkey.
+Fires when the player **releases** the hotkey after holding it for at least 1 tick (50ms).
 
 **Values:**
 

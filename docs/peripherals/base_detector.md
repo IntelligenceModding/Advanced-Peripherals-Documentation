@@ -98,7 +98,7 @@ Returns the previous transferred object's ID, or `nil` if nothing was ever trans
 ### getReadyTransferId
 
 ```
-getLastTransferedId() -> string | nil
+getReadyTransferId() -> string | nil
 ```
 
 Returns the ID of the object ready to transfer in the current tick, or `nil` if nothing is ready to transfer in the tick.

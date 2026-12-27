@@ -7,17 +7,35 @@ comments: true
 !!! picture inline end
     ![!Image of the Overlay Module item](../img/previews/overlay_module.png){ align=right }
 
-The Overlay Module allows scripts render stuff on player's GUI.
+The Overlay Module allows scripts to render 3D world-space and 2D HUD (`gui = true`) objects for the wearer.
+
+| Module ID | Alias |
+| --------- | ----- |
+| `advancedperipherals:overlay` | `"overlay"` |
+
+---
+
+## Events
+
+### overlay_resize
+
+Fires when the wearer's Minecraft window size or GUI scale changes. Call [`getGuiSize()`](#getguisize) to read the updated dimensions and scale.
+
+**Values:** *None*
+
+```lua linenums="1"
+os.pullEvent("overlay_resize")
+local width, height, scale = smartglasses.modules.overlay.getGuiSize()
+```
 
 ---
 
 ## Objects
 
-All fields will have a getter and a setter, which is defined as `getXxx` and `setXxx`.  
-For `boolean` fields, getter is defined as either `isXxx` or `hasXxx`.  
-Fields marked as `lerp` can distribute the update into multiple ticks.
-By default they will distribute their update into `2` ticks.
-You may get and set the lerp steps by invoke `getXxxLerpSteps` and `setXxxLerpSteps`.
+All fields have a getter and a setter, defined as `getXxx` and `setXxx`.  
+For `boolean` fields, getters use `hasXxx` for `depthTest` (`hasDepthTest`), `depthMask` (`hasDepthMask`), and `shadow` (`hasShadow`), and `isXxx` for all other boolean fields (`isEnabled`, `isGui`, `isRelativePosition`, `isRelativeRotation`, `isFilled`, `isPixelated`, `isCulling`, `isTintAll`, `isCenter`).  
+Fields marked as `lerp` can distribute updates across multiple ticks (default: `2` ticks).
+You may get and set the lerp steps by invoking `getXxxLerpSteps` and `setXxxLerpSteps`.
 
 ---
 
@@ -27,7 +45,7 @@ You may get and set the lerp steps by invoke `getXxxLerpSteps` and `setXxxLerpSt
 | ----- | ---- | ------- | ----------- |
 | `enabled` | `boolean` | `true` | whether or not to render the object |
 
-#### type
+#### getType
 ```
 getType() -> string
 ```
@@ -85,9 +103,9 @@ Based on [RenderableObject](#renderableobject)
 | ----- | ---- | ------- | ---- | ----------- |
 | `radius` | `number` | `0` | Yes | A decimal number of the circle's radius, in range of `[0, ∞)` |
 | `filled` | `boolean` | `true` | No | If the circle should be filled |
-| `pixelated` | `boolean` | `true` | No | If the circle should be pixelated |
+| `pixelated` | `boolean` | `false` | No | If the circle should be pixelated |
 | `borderWidth` | `number` | `4` | Yes | A decimal number of the circle's border width, in range of `[0, 32767]` |
-| `segments` | `number` | `25` | No | Integer of the circle's segments, in range of `[0, 100]` |
+| `segments` | `number` | `25` | No | Integer of the circle's segments, in range of `[0, 256]` |
 
 ---
 
@@ -97,7 +115,7 @@ Based on [RenderableObject](#renderableobject)
 
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
-| `item` | `string | nil` | `nil` | The registry ID of the item to render |
+| `item` | `string \| nil` | `nil` | The registry ID of the item to render |
 
 ---
 
@@ -173,9 +191,9 @@ Based on [ThreeDimensionalObject](#threedimensionalobject)
 
 | Field | Type | Default | Lerp | Description |
 | ----- | ---- | ------- | ---- | ----------- |
-| `sizeX` | `number` | `0` | Yes | A decimal number of rectangle's X size, in range of `[0, ∞)` |
-| `sizeY` | `number` | `0` | Yes | A decimal number of rectangle's Y size, in range of `[0, ∞)` |
-| `sizeZ` | `number` | `0` | Yes | A decimal number of rectangle's Z size, in range of `[0, ∞)` |
+| `sizeX` | `number` | `1` | Yes | A decimal number of the box's X size, in range of `[0, ∞)` |
+| `sizeY` | `number` | `1` | Yes | A decimal number of the box's Y size, in range of `[0, ∞)` |
+| `sizeZ` | `number` | `1` | Yes | A decimal number of the box's Z size, in range of `[0, ∞)` |
 
 #### getSizes
 ```
@@ -200,10 +218,38 @@ Based on [BoxObject](#boxobject)
 | Field | Type | Default | Description |
 | ----- | ---- | ------- | ----------- |
 | `block` | `string?` | `nil` | The registry ID of the block to render |
-| `states` | `table` | default states of the block | The states of the block |
+| `states` | `table?` | default states of the block | The states of the block |
 | `tintAll` | `boolean` | `false` | Make the `color` attribute affect the whole block, not only the tintable parts |
 
-If `color` is `-1`, the block will shown with its original color palettes.
+If `color` is `-1`, the block will be shown with its original color palette.
+
+#### getBlock
+```
+getBlock() -> (string, table) | nil
+```
+
+returns the block's registry ID and its states table, or `nil` if no block is set.
+
+#### setBlock
+```
+setBlock([block: string[, states: table]]) -> nil
+```
+
+sets the block (and optionally its block states), or clears it when `block` is omitted/`nil`.
+
+#### getStates
+```
+getStates() -> table | nil
+```
+
+returns the block's states table, or `nil` if no block is set.
+
+#### setStates
+```
+setStates(states: table) -> nil
+```
+
+updates the block's states.
 
 ---
 
@@ -215,13 +261,13 @@ Based on [ThreeDimensionalObject](#threedimensionalobject)
 | ----- | ---- | ------- | ---- | ----------- |
 | `sectors` | `number` | `16` | No | An integer in range of `[1, 1024]` |
 | `stacks` | `number` | `16` | No | An integer in range of `[1, 1024]` |
-| `radius` | `number` | `1` | Yes | A decimal number of the sphere's radius, in range of `(0, 128]` |
+| `radius` | `number` | `1` | Yes | A decimal number of the sphere's radius, in range of `[0.001, 128]` |
 
 ---
 
 ### TextObject
 
-Based on [RenderableObject](#threedimensionalobject)
+Based on [ThreeDimensionalObject](#threedimensionalobject)
 
 | Field | Type | Default | Lerp | Description |
 | ----- | ---- | ------- | ---- | ----------- |
@@ -238,10 +284,12 @@ Based on [ThreeDimensionalObject](#threedimensionalobject)
 
 | Field | Type | Default | Lerp | Description |
 | ----- | ---- | ------- | ---- | ----------- |
-| `sizeX` | `number` | `0` | Yes | A decimal number of texture's X size, in range of `[0, ∞)` |
-| `sizeY` | `number` | `0` | Yes | A decimal number of texture's Y size, in range of `[0, ∞)` |
+| `sizeX` | `number` | `1` | Yes | A decimal number of texture's X size, in range of `[0, ∞)` |
+| `sizeY` | `number` | `1` | Yes | A decimal number of texture's Y size, in range of `[0, ∞)` |
 | `width` | `number` | `0` | No | Image X-axis pixels count in range of `[0, 4096)` |
 | `height` | `number` | `0` | No | Image Y-axis pixels count in range of `[0, 4096)` |
+
+When initializing via `createTexture(fields)`, you may also pass an optional `image` table (either a 2D array `image[y][x]` or a 1D flat array with `width` and `height` set) of `0xAARRGGBB` pixel values. All pixel coordinates (`x`, `y`, `minX`, `minY`) are **1-indexed** (`[1, width]` / `[1, height]`).
 
 #### getSizes
 ```
@@ -325,12 +373,12 @@ load texture from `data` (which is the image bytes). `width` and `height` will b
 
 Based on [ThreeDimensionalObject](#threedimensionalobject)
 
-| Field | Type | Default | Description |
-| ----- | ---- | ------- | ----------- |
-| `sides` | `number` | `32` | An integer in range of `[1, 1024]` |
-| `rings` | `number` | `16` | An integer in range of `[1, 1024]` |
-| `minorRadius` | `number` | `0.1` | A decimal number of inner radius of the ring, in range of `(0, 128]` |
-| `majorRadius` | `number` | `0.5` | A decimal number of outer radius of the ring, in range of `(0, 128]` |
+| Field | Type | Default | Lerp | Description |
+| ----- | ---- | ------- | ---- | ----------- |
+| `sides` | `number` | `32` | No | An integer in range of `[1, 1024]` |
+| `rings` | `number` | `16` | No | An integer in range of `[1, 1024]` |
+| `minorRadius` | `number` | `0.1` | Yes | A decimal number of inner radius of the ring, in range of `[0.001, 128]` |
+| `majorRadius` | `number` | `0.5` | Yes | A decimal number of outer radius of the ring, in range of `[0.001, 128]` |
 
 ---
 
@@ -341,17 +389,17 @@ Based on [ThreeDimensionalObject](#threedimensionalobject)
 !!! note
     Triangle objects only visible when the vertex is ordered in counter-clockwise.
 
-| Field | Type | Default | Description |
-| ----- | ---- | ------- | ----------- |
-| `x1` | `number` | `0` | A decimal number of the first vertex's X position |
-| `y1` | `number` | `0` | A decimal number of the first vertex's Y position |
-| `z1` | `number` | `0` | A decimal number of the first vertex's Z position |
-| `x2` | `number` | `0` | A decimal number of the second vertex's X position |
-| `y2` | `number` | `0` | A decimal number of the second vertex's Y position |
-| `z2` | `number` | `0` | A decimal number of the second vertex's Z position |
-| `x3` | `number` | `0` | A decimal number of the third vertex's X position |
-| `y3` | `number` | `0` | A decimal number of the third vertex's Y position |
-| `z3` | `number` | `0` | A decimal number of the third vertex's Z position |
+| Field | Type | Default | Lerp | Description |
+| ----- | ---- | ------- | ---- | ----------- |
+| `x1` | `number` | `0` | Yes | A decimal number of the first vertex's X position |
+| `y1` | `number` | `0` | Yes | A decimal number of the first vertex's Y position |
+| `z1` | `number` | `0` | Yes | A decimal number of the first vertex's Z position |
+| `x2` | `number` | `0` | Yes | A decimal number of the second vertex's X position |
+| `y2` | `number` | `0` | Yes | A decimal number of the second vertex's Y position |
+| `z2` | `number` | `0` | Yes | A decimal number of the second vertex's Z position |
+| `x3` | `number` | `0` | Yes | A decimal number of the third vertex's X position |
+| `y3` | `number` | `0` | Yes | A decimal number of the third vertex's Y position |
+| `z3` | `number` | `0` | Yes | A decimal number of the third vertex's Z position |
 
 #### getPos1
 ```
@@ -401,24 +449,25 @@ sets the object's `x3`, `y3`, `z3`.
 
 ### createObject
 ```
-createObject(id: string, object: table) -> table
+createObject(id: string[, object: table]) -> table
 ```
 
-`id` must be a valid object's type ID
-`object` should contains the object's initial properties
+`id` must be a valid overlay object type ID:
+`advancedperipherals:block`, `advancedperipherals:box`, `advancedperipherals:sphere`, `advancedperipherals:torus`, `advancedperipherals:texture`, `advancedperipherals:triangle`, `advancedperipherals:circle`, `advancedperipherals:item`, `advancedperipherals:line`, `advancedperipherals:rectangle`, or `advancedperipherals:text`.  
+`object` is an optional table containing the object's initial properties.
 
-returns a copy of the `object` with getters & setters to change its properties.
+Returns a live handle to the created object with getters & setters to inspect and modify its properties.
 
 ---
 
 ### createBlock
 ```
-createBlock(object: table) -> table
+createBlock([object: table]) -> table
 ```
 
-`object` is a [BlockObject](#blockobject)
+`object` is an optional table of initial [BlockObject](#blockobject) properties.
 
-returns a copy of the `object` with getters & setters to change its properties.
+Returns a live handle to the created object with getters & setters to modify its properties.
 
 Example:
 ```lua
@@ -436,34 +485,34 @@ smartglasses.modules.overlay.createBlock({
 
 ### createBox
 ```
-createBox(object: table) -> table
+createBox([object: table]) -> table
 ```
 
-`object` is a [BoxObject](#boxobject)
+`object` is an optional table of initial [BoxObject](#boxobject) properties.
 
-returns a copy of the `object` with getters & setters to change its properties.
+Returns a live handle to the created object with getters & setters to modify its properties.
 
 ---
 
 ### createSphere
 ```
-createSphere(object: table) -> table
+createSphere([object: table]) -> table
 ```
 
-`object` is a [SphereObject](#sphereobject)
+`object` is an optional table of initial [SphereObject](#sphereobject) properties.
 
-returns a copy of the `object` with getters & setters to change its properties.
+Returns a live handle to the created object with getters & setters to modify its properties.
 
 ---
 
 ### createTexture
 ```
-createTexture(object: table) -> table
+createTexture([object: table]) -> table
 ```
 
-`object` is a [TextureObject](#textureobject)
+`object` is an optional table of initial [TextureObject](#textureobject) properties.
 
-returns a copy of the `object` with getters & setters to change its properties.
+Returns a live handle to the created object with getters & setters to modify its properties.
 
 Example:
 ```lua
@@ -485,78 +534,78 @@ texture.setSizeY(texture.getSizeX() / texture.getWidth() * texture.getHeight())
 
 ### createTorus
 ```
-createTorus(object: table) -> table
+createTorus([object: table]) -> table
 ```
 
-`object` is a [TorusObject](#torusobject)
+`object` is an optional table of initial [TorusObject](#torusobject) properties.
 
-returns a copy of the `object` with getters & setters to change its properties.
+Returns a live handle to the created object with getters & setters to modify its properties.
 
 ---
 
 ### createTriangle
 ```
-createTriangle(object: table) -> table
+createTriangle([object: table]) -> table
 ```
 
-`object` is a [TriangleObject](#triangleobject)
+`object` is an optional table of initial [TriangleObject](#triangleobject) properties.
 
-returns a copy of the `object` with getters & setters to change its properties.
+Returns a live handle to the created object with getters & setters to modify its properties.
 
 ---
 
 ### createCircle
 ```
-createCircle(object: table) -> table
+createCircle([object: table]) -> table
 ```
 
-`object` is a [CircleObject](#circleobject)
+`object` is an optional table of initial [CircleObject](#circleobject) properties.
 
-returns a copy of the `object` with getters & setters to change its properties.
+Returns a live handle to the created object with getters & setters to modify its properties.
 
 ---
 
 ### createItem
 ```
-createItem(object: table) -> table
+createItem([object: table]) -> table
 ```
 
-`object` is a [ItemObject](#itemobject)
+`object` is an optional table of initial [ItemObject](#itemobject) properties.
 
-returns a copy of the `object` with getters & setters to change its properties.
+Returns a live handle to the created object with getters & setters to modify its properties.
 
 ---
 
 ### createLine
 ```
-createLine(object: table) -> table
+createLine([object: table]) -> table
 ```
 
-`object` is a [LineObject](#lineobject)
+`object` is an optional table of initial [LineObject](#lineobject) properties.
 
-returns a copy of the `object` with getters & setters to change its properties.
+Returns a live handle to the created object with getters & setters to modify its properties.
 
 ---
 
 ### createRectangle
 ```
-createRectangle(object: table) -> table
+createRectangle([object: table]) -> table
 ```
 
-`object` is a [RectangleObject](#rectangleobject)
+`object` is an optional table of initial [RectangleObject](#rectangleobject) properties.
 
-returns a copy of the `object` with getters & setters to change its properties.
+Returns a live handle to the created object with getters & setters to modify its properties.
 
 ---
 
 ### createText
 ```
-createText(object: table) -> table
+createText([object: table]) -> table
 ```
 
-`object` is a [TextObject](#textobject)
+`object` is an optional table of initial [TextObject](#textobject) properties.
 
-returns a copy of the `object` with getters & setters to change its properties.
+Returns a live handle to the created object with getters & setters to modify its properties.
 
 Example:
 ```lua

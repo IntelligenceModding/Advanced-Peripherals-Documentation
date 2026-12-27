@@ -7,10 +7,14 @@ comments: true
 !!! picture inline end
     ![!Image of the Night Vision Module item](../img/previews/night_vision_module.png){ align=right }
 
-The Night Vision Module can provide an infinite night vision effect to the wearer.  
-The night vision effect will be enabled by default.
+The Night Vision Module provides an infinite night vision effect to the wearer.  
+The night vision effect is enabled by default.
 
-While Night Vision Module is disabled, night vision potion does not take any effect.
+Disabling the Night Vision Module clears any active Night Vision effect once, without preventing the player from drinking Night Vision potions afterward.
+
+| Module ID | Alias |
+| --------- | ----- |
+| `advancedperipherals:night_vision` | `"nightVision"` |
 
 ---
 
@@ -30,7 +34,7 @@ Returns if the night vision effect is enabled.
 enableNightVision(enable: boolean) -> nil
 ```
 
-If passed value is `true`, it will start applying night vision effect, `false` to start clearing any night vision effect.
+If passed value is `true`, it enables the continuous night vision effect; `false` disables the module and clears the current night vision effect once.
 
 ---
 

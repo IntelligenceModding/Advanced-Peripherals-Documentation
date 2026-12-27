@@ -69,7 +69,7 @@ nav:
       - 'Basin': 'integrations/create/basin.md'
       - 'Blaze Burner': 'integrations/create/blazeburner.md'
       - 'Fluid Tank': 'integrations/create/fluidtank.md'
-      - 'Mechanical Mixer': 'integrations/create/mechanicalmixer.md'
+      - 'Blocks with Filter Behaviour': 'integrations/create/filterbehaviour.md'
       - 'Blocks with Scroll Behaviour': 'integrations/create/scrollbehaviour.md'
     - 'Powah':
       - 'Ender cell': 'integrations/powah/ender_cell.md'

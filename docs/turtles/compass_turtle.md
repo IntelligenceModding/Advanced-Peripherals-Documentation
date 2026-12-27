@@ -14,6 +14,16 @@ The magnet power inside compass also allows you to place blocks more accurately 
 
 ---
 
+<center markdown>
+
+| Peripheral Name | Interfaces with | Has events | Introduced in |
+| --------------- | --------------- | ---------- | ------------- |
+| compass         | World           | No         | 0.7.7r        |
+
+</center>
+
+---
+
 ## Functions
 
 ---

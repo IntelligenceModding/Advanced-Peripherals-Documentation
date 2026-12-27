@@ -25,19 +25,11 @@ The Reactor is a block from Powah to generate power from uraninite.
 
 ## Functions
 
-### getName
+### getStoredEnergy
 ```
-getName() -> string
+getStoredEnergy() -> number
 ```
-Returns the name of the peripheral
-
----
-
-### getEnergy
-```
-getEnergy() -> number
-```
-Returns the quantity of stored energy inside the cell.
+Returns the quantity of stored energy inside the Reactor.
 
 ---
 
@@ -85,33 +77,31 @@ Returns the stored quantity of redstone in percentage.
 ```
 getTemperature() -> number
 ```
-Returns the current temperature of the Reactor.
+Returns the current temperature of the Reactor as a percentage (`0`–`100`).
 
 ---
 
-### getInventoryUraninite
+### getUraniniteSlot
 ```
-getInventoryUraninite() -> table
+getUraniniteSlot() -> table | nil
 ```
-Returns a table containing the ItemStack infos of the item inside the uraninite slot of the Reactor.
+Returns an [Item Stack](../../guides/lua_objects.md#item-stack) table for the item inside the uraninite slot of the Reactor, or `nil` if empty.
 
 ---
 
-
-### getInventoryRedstone
+### getRedstoneSlot
 ```
-getInventoryRedstone() -> table
+getRedstoneSlot() -> table | nil
 ```
-Returns a table containing the ItemStack infos of the item inside the redstone slot of the Reactor.
+Returns an [Item Stack](../../guides/lua_objects.md#item-stack) table for the item inside the redstone slot of the Reactor, or `nil` if empty.
 
 ---
 
-
-### getInventoryCarbon
+### getCarbonSlot
 ```
-getInventoryCarbon() -> table
+getCarbonSlot() -> table | nil
 ```
-Returns a table containing the ItemStack infos of the item inside the carbon slot of the Reactor.
+Returns an [Item Stack](../../guides/lua_objects.md#item-stack) table for the item inside the carbon slot of the Reactor, or `nil` if empty.
 
 ---
 

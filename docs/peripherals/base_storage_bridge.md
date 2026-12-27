@@ -1,7 +1,7 @@
 # Storage System Functions
 
-Starting from AP 0.8, the ME and RS Bridge both now share the same functionality along with the new crafting system.  
-The following functions can be used for both the ME and RS Bridge.
+Starting from AP 0.8, the ME Bridge (`me_bridge`) and RS Bridge (`rs_bridge`) share the same functionality and additional peripheral type `storage_bridge` along with the new crafting system. The ME Bridge also exposes the additional peripheral type `multi_drive` for mounted [AE Disk Cells](../items/ae_disk_cell.md).  
+The following functions can be used for both the ME and RS Bridge unless noted otherwise.
 
 !!! tip
     You can use the command `/advancedperipherals getHashItem` with an item in your hand to get the hash of the NBT tags
@@ -10,7 +10,7 @@ The following functions can be used for both the ME and RS Bridge.
 ## Common Functions
 
 !!! info
-    The item arguments(`filter: table`) accepts our item/fluid/chemical filters, you can check the syntax of these
+    The item arguments (`filter: table`) accept our item/fluid/chemical filters, you can check the syntax of these
     filters [here](../guides/filters.md).
 
 ### isConnected
@@ -66,11 +66,11 @@ Returns the first mekanism chemical that matches the filter. Or nil with a debug
 ### getItems
 
 ```
-getItems(filter: table) -> table | (nil, string)
+getItems([filter: table]) -> table | (nil, string)
 ```
 
 Returns every item that matches the filter or an empty table if none could be found.
-An empty filter can be provided to get every resource.
+An empty filter (or no argument) can be provided to get every resource.
 Returns nil if there was an issue parsing your table.
 
 ---
@@ -78,11 +78,11 @@ Returns nil if there was an issue parsing your table.
 ### getFluids
 
 ```
-getFluids(filter: table) -> table | (nil, string)
+getFluids([filter: table]) -> table | (nil, string)
 ```
 
 Returns every fluid that matches the filter or an empty table if none could be found.
-An empty filter can be provided to get every resource.
+An empty filter (or no argument) can be provided to get every resource.
 Returns nil if there was an issue parsing your table.
 
 ---
@@ -90,11 +90,11 @@ Returns nil if there was an issue parsing your table.
 ### getChemicals
 
 ```
-getChemicals(filter: table) -> table | (nil, string)
+getChemicals([filter: table]) -> table | (nil, string)
 ```
 
 Returns every mekanism chemical that matches the filter or an empty table if none could be found.
-An empty filter can be provided to get every resource.
+An empty filter (or no argument) can be provided to get every resource.
 Returns nil if there was an issue parsing your table.
 
 ---
@@ -102,12 +102,12 @@ Returns nil if there was an issue parsing your table.
 ### getCraftableItems
 
 ```
-getCraftableItems(filter: table) -> table | (nil, string)
+getCraftableItems([filter: table]) -> table | (nil, string)
 ```
 
 Returns every craftable item that matches the filter even if there is currently no item stored or an empty table if none
 could be found.
-An empty filter can be provided to get every resource.
+An empty filter (or no argument) can be provided to get every resource.
 Returns nil if there was an issue parsing your table.
 
 ---
@@ -115,12 +115,12 @@ Returns nil if there was an issue parsing your table.
 ### getCraftableFluids
 
 ```
-getCraftableFluids(filter: table) -> table | (nil, string)
+getCraftableFluids([filter: table]) -> table | (nil, string)
 ```
 
 Returns every craftable fluid that matches the filter even if there is currently no fluid stored or an empty table if
 none could be found.
-An empty filter can be provided to get every resource.
+An empty filter (or no argument) can be provided to get every resource.
 Returns nil if there was an issue parsing your table.
 
 ---
@@ -128,12 +128,12 @@ Returns nil if there was an issue parsing your table.
 ### getCraftableChemicals
 
 ```
-getCraftableChemicals(filter: table) -> table | (nil, string)
+getCraftableChemicals([filter: table]) -> table | (nil, string)
 ```
 
 Returns every craftable mekanism chemical that matches the filter even if there is currently no chemical stored or an
 empty table if none could be found.
-An empty filter can be provided to get every resource.
+An empty filter (or no argument) can be provided to get every resource.
 Returns nil if there was an issue parsing your table.
 
 ---
@@ -152,7 +152,7 @@ Please open a feature request if some custom addon cells do not work
 ### getDrives
 
 ```
-getCells() -> table | (nil, string)
+getDrives() -> table | (nil, string)
 ```
 
 Returns every drive connected to the system with the cells in it.
@@ -167,66 +167,66 @@ If that fails, it tries to search for a peripheral on the CC network which expos
 ### importItem
 
 ```
-importItem(target: string, filter: table) -> table | (nil, string)
+importItem(target: string[, filter: table]) -> number | (nil, string)
 ```
 
-Imports an item from the specified target. The filter can be empty to import every item.
-One call imports 64 of resources by default, can be set using the count filter key.
+Imports an item from the specified target and returns the amount imported. The filter can be empty or omitted to import any item.
+By default it imports up to `2147483647` items, which can be limited using the `count` filter key.
 
 ---
 
 ### exportItem
 
 ```
-exportItem(target: string, filter: table) -> table | (nil, string)
+exportItem(target: string[, filter: table]) -> number | (nil, string)
 ```
 
-Exports an item to the specified target. The filter can be empty to export every item.
-One call exports 64 of resources by default, can be set using the count filter key.
+Exports an item to the specified target and returns the amount exported. The filter can be empty or omitted to export any item.
+By default it exports up to `2147483647` items, which can be limited using the `count` filter key.
 
 ---
 
 ### importFluid
 
 ```
-importFluid(filter: table, target: string) -> table | (nil, string)
+importFluid(target: string[, filter: table]) -> number | (nil, string)
 ```
 
-Imports a fluid from the specified target. The filter can be empty to import every fluid.
-One call imports 1000mB of resources by default, can be set using the count filter key.
+Imports a fluid from the specified target and returns the amount imported in mB. The filter can be empty or omitted to import any fluid.
+By default it imports up to `2147483647` mB, which can be limited using the `amount` filter key.
 
 ---
 
 ### exportFluid
 
 ```
-exportFluid(filter: table, target: string) -> table | (nil, string)
+exportFluid(target: string[, filter: table]) -> number | (nil, string)
 ```
 
-Exports a fluid to the specified target. The filter can be empty to export every fluid.
-One call exports 1000mB of resources by default, can be set using the count filter key.
+Exports a fluid to the specified target and returns the amount exported in mB. The filter can be empty or omitted to export any fluid.
+By default it exports up to `2147483647` mB, which can be limited using the `amount` filter key.
 
 ---
 
 ### importChemical
 
 ```
-importChemical(filter: table, target: string) -> table | (nil, string)
+importChemical(target: string[, filter: table]) -> number | (nil, string)
 ```
 
-Imports a mekanism chemical from the specified target. The filter can be empty to import every chemical.
-One call imports 1000mB of resources by default, can be set using the count filter key.
+Imports a mekanism chemical from the specified target and returns the amount imported in mB. The filter can be empty or omitted to import any chemical.
+By default it imports unlimited amount (up to `Long.MAX_VALUE` mB), which can be limited using the `amount` filter key.
 
 ---
 
 ### exportChemical
 
 ```
-exportChemical(filter: table, target: string) -> table | (nil, string)
+exportChemical(target: string[, filter: table]) -> number | (nil, string)
 ```
 
-Exports a mekanism chemical to the specified target. The filter can be empty to export every chemical.
-One call exports 1000Mb of resources by default, can be set using the count filter key.
+Exports a mekanism chemical to the specified target and returns the amount exported in mB. The filter can be empty or omitted to export any chemical.
+By default it exports unlimited amount (up to `Long.MAX_VALUE` mB), which can be limited using the `amount` filter key.
 
 ---
 
@@ -235,7 +235,7 @@ One call exports 1000Mb of resources by default, can be set using the count filt
 ### getStoredEnergy
 
 ```
-getStoredEnergy() -> int
+getStoredEnergy() -> number | (nil, string)
 ```
 
 Returns the stored energy in the grid.
@@ -245,7 +245,7 @@ Returns the stored energy in the grid.
 ### getEnergyCapacity
 
 ```
-getEnergyCapacity() -> int
+getEnergyCapacity() -> number | (nil, string)
 ```
 
 Returns the maximum energy capacity of the grid
@@ -255,7 +255,7 @@ Returns the maximum energy capacity of the grid
 ### getEnergyUsage
 
 ```
-getEnergyUsage() -> int
+getEnergyUsage() -> number | (nil, string)
 ```
 
 Returns the energy usage of the grid
@@ -263,12 +263,12 @@ Returns the energy usage of the grid
 ---
 
 !!! note
-    Currently only supported by the ME Bridge
+    Currently only supported by the ME Bridge (returns `0` on the RS Bridge)
 
-### getAvgPowerInjection
+### getAverageEnergyInput
 
 ```
-getAvgPowerInjection() -> int
+getAverageEnergyInput() -> number | (nil, string)
 ```
 
 Returns the average power that is injected into the system
@@ -277,26 +277,22 @@ Returns the average power that is injected into the system
 
 ## Storage Related Functions
 
-!!! warning
-    The RS Bridge currently does not support Any external storage function, we will hopefully be able to support them when
-    RS2 is out of beta.
-
-### getMaxExternItemStorage
+### getMaxExternalItemStorage
 
 ```
-getMaxExternItemStorage() -> number
+getMaxExternalItemStorage() -> number | (nil, string)
 ```
 
 Returns the total amount of available external item storage in stacks.
 External storage is available storage by either RS2's external storage bus or AE2's storage bus
-This function returns the available storage in items even with the byte system from AE2
+This function returns the available storage in stacks even with the byte system from AE2
 
 ---
 
-### getMaxExternItemCount
+### getMaxExternalItemCount
 
 ```
-getMaxExternItemCount() -> int
+getMaxExternalItemCount() -> number | (nil, string)
 ```
 
 Returns the total amount of available external item storage in item counts.
@@ -305,10 +301,10 @@ This function returns the available storage in items even with the byte system f
 
 ---
 
-### getMaxExternFluidStorage
+### getMaxExternalFluidStorage
 
 ```
-getMaxExternFluidStorage() -> int
+getMaxExternalFluidStorage() -> number | (nil, string)
 ```
 
 Returns the total amount of available external fluid storage.
@@ -317,10 +313,10 @@ This function returns the available storage in millibuckets even with the byte s
 
 ---
 
-### getMaxExternChemicalStorage
+### getMaxExternalChemicalStorage
 
 ```
-getMaxExternChemicalStorage() -> int
+getMaxExternalChemicalStorage() -> number | (nil, string)
 ```
 
 Returns the total amount of available external mekanism chemical storage.
@@ -332,7 +328,7 @@ This function returns the available storage in millibuckets even with the byte s
 ### getMaxItemStorage
 
 ```
-getMaxItemStorage() -> int
+getMaxItemStorage() -> number | (nil, string)
 ```
 
 Returns the total amount of available internal item storage.
@@ -343,7 +339,7 @@ This function returns the available storage in items for RS and in bytes for AE2
 ### getMaxFluidStorage
 
 ```
-getMaxFluidStorage() -> int
+getMaxFluidStorage() -> number | (nil, string)
 ```
 
 Returns the total amount of available internal fluid storage.
@@ -354,7 +350,7 @@ This function returns the available storage in millibuckets for RS and in bytes 
 ### getMaxChemicalStorage
 
 ```
-getMaxChemicalStorage() -> int
+getMaxChemicalStorage() -> number | (nil, string)
 ```
 
 Returns the total amount of available internal mekanism chemical storage.
@@ -362,22 +358,22 @@ This function returns the available storage in millibuckets for RS and in bytes 
 
 ---
 
-### getUsedExternItemStorage
+### getUsedExternalItemStorage
 
 ```
-getUsedExternItemStorage() -> number
+getUsedExternalItemStorage() -> number | (nil, string)
 ```
 
 Returns the total amount of used external item storage in stacks.
 External storage is available storage by either RS2's external storage bus or AE2's storage bus
-This function returns the used storage in items even with the byte system from AE2
+This function returns the used storage in stacks even with the byte system from AE2
 
 ---
 
-### getUsedExternItemCount
+### getUsedExternalItemCount
 
 ```
-getUsedExternItemCount() -> int
+getUsedExternalItemCount() -> number | (nil, string)
 ```
 
 Returns the total amount of used external item storage in item counts.
@@ -386,10 +382,10 @@ This function returns the used storage in items even with the byte system from A
 
 ---
 
-### getUsedExternFluidStorage
+### getUsedExternalFluidStorage
 
 ```
-getUsedExternFluidStorage() -> int
+getUsedExternalFluidStorage() -> number | (nil, string)
 ```
 
 Returns the total amount of used external fluid storage.
@@ -398,10 +394,10 @@ This function returns the used storage in millibuckets even with the byte system
 
 ---
 
-### getUsedExternChemicalStorage
+### getUsedExternalChemicalStorage
 
 ```
-getUsedExternChemicalStorage() -> int
+getUsedExternalChemicalStorage() -> number | (nil, string)
 ```
 
 Returns the total amount of used external mekanism chemical storage.
@@ -413,7 +409,7 @@ This function returns the used storage in millibuckets even with the byte system
 ### getUsedItemStorage
 
 ```
-getUsedItemStorage() -> int
+getUsedItemStorage() -> number | (nil, string)
 ```
 
 Returns the total amount of used internal item storage.
@@ -424,7 +420,7 @@ This function returns the used storage in items for RS and in bytes for AE2
 ### getUsedFluidStorage
 
 ```
-getUsedFluidStorage() -> int
+getUsedFluidStorage() -> number | (nil, string)
 ```
 
 Returns the total amount of used internal fluid storage.
@@ -435,7 +431,7 @@ This function returns the used storage in millibuckets for RS and in bytes for A
 ### getUsedChemicalStorage
 
 ```
-getUsedChemicalStorage() -> int
+getUsedChemicalStorage() -> number | (nil, string)
 ```
 
 Returns the total amount of used internal mekanism chemical storage.
@@ -443,22 +439,22 @@ This function returns the used storage in millibuckets for RS and in bytes for A
 
 ---
 
-### getAvailableExternItemStorage
+### getAvailableExternalItemStorage
 
 ```
-getAvailableExternItemStorage() -> number
+getAvailableExternalItemStorage() -> number | (nil, string)
 ```
 
 Returns the total amount of available and not used external item storage in stacks.
 External storage is available storage by either RS2's external storage bus or AE2's storage bus
-This function returns the available and not used storage in items even with the byte system from AE2
+This function returns the available and not used storage in stacks even with the byte system from AE2
 
 ---
 
-### getAvailableExternItemCount
+### getAvailableExternalItemCount
 
 ```
-getAvailableExternItemCount() -> int
+getAvailableExternalItemCount() -> number | (nil, string)
 ```
 
 Returns the total amount of available and not used external item storage in item counts.
@@ -467,10 +463,10 @@ This function returns the available and not used storage in items even with the 
 
 ---
 
-### getAvailableExternFluidStorage
+### getAvailableExternalFluidStorage
 
 ```
-getAvailableExternFluidStorage() -> int
+getAvailableExternalFluidStorage() -> number | (nil, string)
 ```
 
 Returns the total amount of available and not used external fluid storage.
@@ -479,10 +475,10 @@ This function returns the available and not used storage in millibuckets even wi
 
 ---
 
-### getAvailableExternChemicalStorage
+### getAvailableExternalChemicalStorage
 
 ```
-getAvailableExternChemicalStorage() -> int
+getAvailableExternalChemicalStorage() -> number | (nil, string)
 ```
 
 Returns the total amount of available and not used external mekanism chemical storage.
@@ -494,7 +490,7 @@ This function returns the available and not used storage in millibuckets even wi
 ### getAvailableItemStorage
 
 ```
-getAvailableItemStorage() -> int
+getAvailableItemStorage() -> number | (nil, string)
 ```
 
 Returns the total amount of available and not used internal item storage.
@@ -505,7 +501,7 @@ This function returns the available and not used storage in items for RS and in 
 ### getAvailableFluidStorage
 
 ```
-getAvailableFluidStorage() -> int
+getAvailableFluidStorage() -> number | (nil, string)
 ```
 
 Returns the total amount of available and not used internal fluid storage.
@@ -516,7 +512,7 @@ This function returns the available and not used storage in millibuckets for RS 
 ### getAvailableChemicalStorage
 
 ```
-getAvailableChemicalStorage() -> int
+getAvailableChemicalStorage() -> number | (nil, string)
 ```
 
 Returns the total amount of available and not used internal mekanism chemical storage.
@@ -551,7 +547,7 @@ If the calculation was successful, the event will fire with the message `CRAFTIN
 There are now two ways to track the progress. the `crafting` event will fire when the crafting is done, it was canceled
 or if other things might happen that affects the task.
 The event also gives you an id to get the crafting object you would also get from the initial `craftX` function. Simply
-use `getCraftingJob` to get the object.
+use `getCraftingTask` to get the object.
 
 The other way is to regularly check if the crafting is done or canceled by calling the objects `isDone` or `isCanceled`
 function.
@@ -563,17 +559,17 @@ Every function and property is described in more details below.
 
 The new crafting event will be fired when the state of a task will change.
 
-The name of the event is prefixed depending if you use the RS or ME Bridge.
-Use `rs_crafting` for the RS Bridge and `me_crafting` for the ME Bridge.
+The name of the event is prefixed depending on whether you use the RS or ME Bridge.
+Use `rs_crafting` for the RS Bridge and `ae_crafting` for the ME Bridge.
 
 **Values:**
 
 1. `error: boolean` If an error occurred and the calculation or crafting was not successful
-2. `id: int` The id of the craft job. Can be used to get the craft object
-3. `debug_message: string` A debug message describing the current task of the task
+2. `id: number` The id of the craft job. Can be used to get the craft object via [`getCraftingTask`](#getcraftingtask)
+3. `debug_message: string` A debug message describing the current state of the task
 
 ```lua linenums="1"
-local event, error, id, message = os.pullEvent("rs_crafting")
+local event, error, id, message = os.pullEvent("rs_crafting") -- or "ae_crafting" for ME Bridge
 print("A crafting update occurred for Job #" .. id)
 if error then
     print("There was an error while calculating or crafting the resource with the message " .. message)
@@ -585,99 +581,99 @@ end
 ### craftItem
 
 ```
-craftItem(filter: table) -> table | (nil, string)
+craftItem(filter: table[, cpuName: string]) -> table | (nil, string)
 ```
 
 Schedules a craft job for items. Will fire the crafting event when changes occur.
-Or nil if there was an issue with parsing the filter
+On the ME Bridge, an optional `cpuName` selects a specific crafting CPU.
+Returns the [Crafting Job Object](#crafting-job), or `nil` and an error message if parsing/scheduling failed.
 
 ---
 
 ### craftFluid
 
 ```
-craftFluid(filter: table) -> table | (nil, string)
+craftFluid(filter: table[, cpuName: string]) -> table | (false | nil, string)
 ```
 
-Schedules a craft job for fluids. Will fire the crafting event when changes occur.
-Or nil if there was an issue with parsing the filter
+Schedules a craft job for fluids (using the `amount` filter key). Will fire the crafting event when changes occur.
+On the ME Bridge, an optional `cpuName` selects a specific crafting CPU (and returns `false, "NOT_CRAFTABLE"` if the fluid is not craftable).
 
 ---
 
 ### craftChemical
 
 ```
-craftChemical(filter: table) -> table | (nil, string)
+craftChemical(filter: table[, cpuName: string]) -> table | (false | nil, string)
 ```
 
-Schedules a craft job for mekanism chemicals. Will fire the crafting event when changes occur.
-Or nil if there was an issue with parsing the filter
+Schedules a craft job for mekanism chemicals (using the `amount` filter key). Will fire the crafting event when changes occur.
+On the ME Bridge, an optional `cpuName` selects a specific crafting CPU (and returns `false, "NOT_CRAFTABLE"` if the chemical is not craftable).
 
 ---
 
 ### getCraftingTasks
 
 ```
-getCraftingTasks() -> table
+getCraftingTasks() -> table | (nil, string)
 ```
 
-Returns every crafting task that is currently running.
+Returns a list of [Crafting Job Details](#crafting-job-details) tables for every crafting task that is currently running.
 
 ---
 
 ### getCraftingTask
 
 ```
-getCraftingJob(id: int) -> table | (nil, string)
+getCraftingTask(id: number | string) -> table | (nil, string)
 ```
 
-Returns the [Crafting Job Object](#crafting-job) with the id. Nil if no object could be found
+Returns the [Crafting Job Object](#crafting-job) with the given numeric bridge job ID or task UUID string, or `nil` and an error message if no task could be found.
 
 ---
 
 ### cancelCraftingTasks
 
 ```
-cancelCraftingTasks(filter: table) -> int
+cancelCraftingTasks(filter: table) -> number | (nil, string)
 ```
 
-Cancels every crafting task where the output matches the filter
+Cancels every crafting task where the output matches the filter and returns the number of canceled tasks.
 
 ---
 
 ### getPatterns
 
 ```
-getPatterns(pattern_filter: table) -> table | (nil, string)
+getPatterns([pattern_filter: table]) -> table | (nil, string)
 ```
 
-Returns every pattern available to the grid or nil if there was an issue with parsing one of the filters.
-The filter of this function is a bit different
+Returns patterns available to the grid, or `nil` and an error message if there was an issue parsing one of the filters.
 
-You **can** specify filters for the output and input of patterns. If you don't provide any filter or just no argument at
-all, it will return every pattern.
+If you don't provide any filter (or pass an empty table without `input`/`output`), it returns a list of every pattern.
+When `input` and/or `output` is specified, it returns the **first matching pattern** (or `nil` and an error message if none match).
 
 To specify an input or output filter, you need to use an `input`/`output` key in the filters table.
 
 For example
 
 ```lua linenums="1"
--- Filter for any patterns with sticks as an output
+-- Filter for a pattern with sticks as an output
 outputFilter = {
      output = { 
         name="minecraft:stick" 
      } 
 }
 
--- Filter for any patterns with sticks as an input
+-- Filter for a pattern with sticks as an input
 inputFilter = {
      input = { 
         name="minecraft:stick" 
      } 
 }
 
--- Filter for any patterns with sticks as an output and planks as an input
-inputFilter = {
+-- Filter for a pattern with sticks as an output and planks as an input
+combinedFilter = {
      input = {
         name = "minecraft:oak_planks"
      },
@@ -695,7 +691,7 @@ patterns = bridge.getPatterns()
 ### isCraftable
 
 ```
-isCraftable(filter: table) -> boolean
+isCraftable(filter: table) -> boolean | (nil, string)
 ```
 
 Returns true if there is a pattern for the provided filter or nil if there was an issue with parsing the filter.
@@ -706,12 +702,56 @@ The filter can be an item filter, a chemical filter or a fluid filter. See [filt
 ### isCrafting
 
 ```
-isCrafting(filter: table) -> boolean
+isCrafting(filter: table[, cpuName: string]) -> boolean | (nil, string)
 ```
 
 Returns true if there is a crafting job running for the provided filter or nil if there was an issue with parsing the
-filter.
+filter. On the ME Bridge, an optional `cpuName` restricts the check to a specific crafting CPU.
 The filter can be an item filter, a chemical filter or a fluid filter. See [filter types](../guides/filters.md#types)
+
+---
+
+## Bridge-Specific Functions
+
+### ME Bridge Only
+
+#### getCraftingCPUs
+
+```
+getCraftingCPUs() -> table | (nil, string)
+```
+
+Returns a list of [AE2 Crafting CPU](#ae2-crafting-cpu) objects in the ME network.
+
+---
+
+#### getMountPaths
+
+```
+getMountPaths() -> table
+```
+
+Returns a list of mount paths for all [AE Disk Cells](../items/ae_disk_cell.md) currently mounted on this computer through the ME Bridge.  
+The ME Bridge also fires standard ComputerCraft `disk` and `disk_eject` events when mounted AE Disk Cells change.
+
+---
+
+### RS Bridge Only
+
+#### getCrafters
+
+```
+getCrafters() -> table | (nil, string)
+```
+
+Returns a list of autocrafters connected to the Refined Storage network. Each entry has:
+
+| Property | Type   | Description                                       |
+|----------|--------|---------------------------------------------------|
+| name     | string | Display name of the crafter                       |
+| position | table  | Block [position](../guides/lua_objects.md#position) of the crafter |
+| visible  | boolean | Whether the crafter is visible in the grid       |
+| patterns | table  | List of [Pattern](#pattern) objects in the crafter |
 
 ## Objects
 
@@ -756,8 +796,8 @@ not.
 |--------------|----------------------------------------------|----------------------------------|
 | item         | [Item Object](../guides/lua_objects.md#item) | Disk as an Item                  |
 | usedBytes    | number                                       | Used Bytes                       |
-| totalBytes   | number                                       | Types capacity (Usually 63)      |
-| bytes        | number                                       | Bytes capacity                   |
+| maxTypes     | number                                       | Types capacity (Usually 63)      |
+| maxBytes     | number                                       | Bytes capacity                   |
 | bytesPerType | number                                       | Amount of bytes used by one type |
 | type         | string                                       | AE2 Storage Type[^3]             |
 | fuzzyMode    | string                                       | AE2 Fuzzy[^4]                    |
@@ -768,45 +808,45 @@ Storage DISK Drive from AE2 Things inherit the same properties from the classic 
 
 ### Pattern
 
-| Property      | Type                                                                                 | Description                                |
-|---------------|--------------------------------------------------------------------------------------|--------------------------------------------|
-| primaryOutput | [Item/Fluid/Chem Stack Object](#objects)                                             | Primary Output                             |
-| outputs       | Array of [Item/Fluid/Chem Stack Object](#objects). </br> Or AE2 Pattern Input object | Outputs                                    |
-| inputs        | Array of [Item/Fluid/Chem Stack Object](#objects)                                    | Inputs                                     |
-| patternType   | string                                                                               | Pattern Type, different for AE2 and RS[^5] |
-| id            | string                                                                               | Pattern ID, only for RS                    |
+| Property      | Type                                                                                           | Description                                |
+|---------------|------------------------------------------------------------------------------------------------|--------------------------------------------|
+| primaryOutput | [Item/Fluid/Chem Stack Object](#objects)                                                       | Primary Output                             |
+| outputs       | Array of [Item/Fluid/Chem Stack Object](#objects)                                              | Outputs                                    |
+| inputs        | Array of [AE2 Pattern Input](#ae2-pattern-input) (AE2) or 2D Array of Stack Objects (RS)       | Inputs                                     |
+| patternType   | string                                                                                         | Pattern Type, different for AE2 and RS[^5] |
+| id            | string                                                                                         | Pattern ID, only for RS                    |
 
 ### AE2 Pattern Input
 
-| Property       | Type                                              | Description                                                                              |
-|----------------|---------------------------------------------------|------------------------------------------------------------------------------------------|
-| primaryInput   | [Item/Fluid/Chem Stack Object](#objects)          | Primary Input.                                                                           |
-| possibleInputs | Array of [Item/Fluid/Chem Stack Object](#objects) | Other possible Inputs                                                                    |
-| multiplier     | number                                            | How many possible inputs are necessary to craft this pattern                             |
-| remaining      | number                                            | Remaining items like buckets when a water bucket was used. Nil for non crafting patterns |
+| Property       | Type                                               | Description                                                                              |
+|----------------|----------------------------------------------------|------------------------------------------------------------------------------------------|
+| primaryInput   | [Item/Fluid/Chem Stack Object](#objects)           | Primary Input.                                                                           |
+| possibleInputs | Array of [Item/Fluid/Chem Stack Object](#objects)  | Other possible Inputs                                                                    |
+| multiplier     | number                                             | How many possible inputs are necessary to craft this pattern                             |
+| remaining      | [Item/Fluid/Chem Stack Object](#objects) \| nil    | Remaining items like buckets when a water bucket was used. Nil for non crafting patterns |
 
 ### AE2 Crafting CPU
 
 | Property      | Type                | Description                                             |
 |---------------|---------------------|---------------------------------------------------------|
 | storage       | number              | Available storage in bytes                              |
-| coProcessors  | number              | Available co processing unity                           |
+| coProcessors  | number              | Available co processing units                           |
 | isBusy        | boolean             | Whether the CPU is currently performing a task          |
 | craftingJob   | Crafting Job Object | The job it currently performs                           |
-| name          | string              | Either "Unnamed" when not named for the name of the CPU |
+| name          | string              | Either "Unnamed" when not named or the name of the CPU  |
 | selectionMode | string              | CPU Selection mode[^6]                                  |
 
 ### Crafting Job Details
 
-| Property   | Type                                         | Description                                                   |
-|------------|----------------------------------------------|---------------------------------------------------------------|
-| bridge_id  | number                                       | The ID of that task when scheduled via the bride or -1 if not |
-| id         | string                                       | ID of the task                                                |
-| quantity   | number                                       | Amount scheduled                                              |
-| resource   | [Item/Fluid/Chem Stack Object](#objects)     | The scheduled resource                                        |
-| completion | floating number between 0 and 1              | Completion in percentage                                      |
-| crafted    | number                                       | Amount already crafted                                        |
-| cpu        | [AE2 Crafting CPU Object](#ae2-crafting-cpu) | The crafting cpu, nil for RS                                  |
+| Property   | Type                                         | Description                                                     |
+|------------|----------------------------------------------|-----------------------------------------------------------------|
+| id         | number                                       | The ID of the task when scheduled via the bridge, or `-1` if not |
+| uuid       | string                                       | UUID of the task                                                |
+| quantity   | number                                       | Amount scheduled                                                |
+| resource   | [Item/Fluid/Chem Stack Object](#objects)     | The scheduled resource                                          |
+| completion | floating number between 0 and 1              | Completion ratio                                                |
+| crafted    | number                                       | Amount already crafted                                          |
+| cpu        | [AE2 Crafting CPU Object](#ae2-crafting-cpu) | The crafting cpu, nil for RS                                    |
 
 ### Crafting Job
 
@@ -815,27 +855,28 @@ Tho these are no properties/fields, these are functions since always pulling the
 
 Represents a crafting job in the ME/RS system. Used for tracking crafting operations.
 
-| Function                     | Return Type | Description                                                         |
-|------------------------------|-------------|---------------------------------------------------------------------|
-| getId()                      | number      | Returns the unique identifier of the crafting job                   |
-| isDone()                     | boolean     | Returns whether the crafting job is completed                       |
-| isCanceled()                 | boolean     | Returns whether the crafting job was canceled                       |
-| isCraftingStarted()          | boolean     | Returns whether the crafting process has started                    |
-| isCalculationStarted()       | boolean     | Returns whether the calculation process has started                 |
-| isCalculationNotSuccessful() | boolean     | Returns whether the calculation failed                              |
-| hasErrorOccurred()           | boolean     | Returns whether an error occurred during the job                    |
-| getDebugMessage()            | string      | Returns a debug message with additional information about the job   |
-| getRequestedItem()           | object      | Returns the requested item/fluid/chemical as an object              |
-| getElapsedTime()             | number      | Returns the elapsed time since the job was created                  |
-| getTotalItems()              | number      | Returns the total number of items to be crafted                     |
-| getItemProgress()            | number      | Returns the current progress of crafting (how many items completed) |
-| getEmittedItems()            | object      | Returns an object representing the items already emitted by the job |
-| getUsedItems()               | object      | Returns an object representing the items used in crafting           |
-| getMissingItems()            | object      | Returns an object representing items missing for crafting           |
-| hasMultiplePaths()           | boolean     | Returns whether there are multiple crafting paths available         |
-| getFinalOutput()             | object      | Returns the final output item/fluid/chemical                        |
-| cancel()                     | boolean     | Cancels the crafting job and returns whether it was successful      |
-| getUsedBytes()               | number      | Returns the used bytes for that job. AE2 only                       |
+| Function                     | Return Type      | Description                                                                |
+|------------------------------|------------------|----------------------------------------------------------------------------|
+| getId()                      | number           | Returns the bridge job ID (`-1` if not scheduled by the bridge)            |
+| getUUID()                    | string \| nil    | Returns the task UUID string, or `nil` before crafting starts              |
+| isDone()                     | boolean          | Returns whether the crafting job is completed                              |
+| isCanceled()                 | boolean          | Returns whether the crafting job was canceled                              |
+| isCraftingStarted()          | boolean          | Returns whether the crafting process has started                           |
+| isCalculationStarted()       | boolean          | Returns whether the calculation process has started                        |
+| isCalculationNotSuccessful() | boolean          | Returns whether the calculation failed                                     |
+| hasErrorOccurred()           | boolean          | Returns whether an error occurred during the job                           |
+| getDebugMessage()            | string \| nil    | Returns a debug message with additional information about the job          |
+| getRequestedItem()           | table            | Returns the requested item/fluid/chemical as an object                     |
+| getElapsedTime()             | number           | Returns the elapsed time since the job was created                         |
+| getItemProgress()            | number           | Returns the crafting progress ratio (`0.0` to `1.0`), or `-1` if unavailable |
+| getEmittedItems()            | table \| nil     | Returns the items already emitted by the job                               |
+| getUsedItems()               | table \| nil     | Returns the items used in crafting                                         |
+| getMissingItems()            | table \| nil     | Returns items missing for crafting                                         |
+| hasMultiplePaths()           | boolean          | Returns whether there are multiple crafting paths available                |
+| getFinalOutput()             | table \| nil     | Returns the final output item/fluid/chemical                               |
+| cancel()                     | boolean          | Cancels the crafting job and returns whether it was successful             |
+| getUsedBytes()               | number           | Returns the used bytes for that job (or `-1`). AE2 only                    |
+| getCraftingCPU()             | table \| nil     | Returns the [AE2 Crafting CPU](#ae2-crafting-cpu) running the job. AE2 only |
 
 [^1]:
 Can be NONE, INACTIVE, NORMAL, NEAR_CAPACITY, FULL.

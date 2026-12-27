@@ -4,6 +4,9 @@ comments: true
 
 # Redstone Integrator
 
+!!! danger "Removed in 0.8 (1.21.1)"
+    The Redstone Integrator peripheral has been removed in Advanced Peripherals 0.8 (`1.21.1`) in favor of CC: Tweaked's built-in **Redstone Relay**. This page is kept for historical reference.
+
 !!! picture inline end
     ![!Image of the Redstone Integrator block](../img/previews/redstone_integrator.png){ align=right }
 

@@ -25,12 +25,12 @@ However, fuel consumption rate is not so simple! Every mechanic soul has a max f
 
 ## Fuel point usage
 
-Also, the number of required fuel points increases faster than fuel consumption for every reduction in cooldowns. Fuel consumption 3 requires 4 fuel points, fuel consumption 4 requires 6 fuel points, etc.
+Also, the fuel cost multiplier grows exponentially as you increase the fuel consumption rate `f`. A rate of `1` has multiplier `1`, rate `2` has multiplier `2`, rate `3` has multiplier `4`, rate `4` has multiplier `8`, rate `5` has multiplier `16`, etc.
 
 <br>
 
 $$
-\operatorname{cost} C = \operatorname{consumption} f + \max\{0, f - 2\}
+\operatorname{cost} C = \operatorname{baseCost} \times 2^{f - 1}
 $$
 
 <br>

@@ -4,10 +4,11 @@ comments: true
 
 # Mana Pool
 
-!!! success "Available in all versions"
+!!! danger "Not Available in 0.8 (1.21.1)"
+    Botania integration is currently not available in Advanced Peripherals 0.8 (`1.21.1`). This page is kept for historical reference.
 
 !!! picture inline end
-    ![!Image of the Mana Pool block](../img/previews/mana_pool.png){ align=right }
+    ![!Image of the Mana Pool block](../../img/previews/mana_pool.png){ align=right }
 
 Mana Pools are used to store mana. They are also used to craft items.
 

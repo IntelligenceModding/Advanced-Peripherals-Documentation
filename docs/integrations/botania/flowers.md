@@ -4,10 +4,11 @@ comments: true
 
 # Mana Generating Flowers
 
-!!! success "Available in all versions"
+!!! danger "Not Available in 0.8 (1.21.1)"
+    Botania integration is currently not available in Advanced Peripherals 0.8 (`1.21.1`). This page is kept for historical reference.
 
 !!! picture inline end
-    ![!Images of the Flower blocks](../img/previews/botania_flowers.gif){ align=right }
+    ![!Images of the Flower blocks](../../img/previews/botania_flowers.gif){ align=right }
 
 Mana generating flowers from botania can generate mana for other recipes or rituals.
 

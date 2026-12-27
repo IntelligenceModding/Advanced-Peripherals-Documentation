@@ -33,7 +33,7 @@ Fires when a chat message appears within a chatbox's detection range.
 
 **Values:**
 
-1. `uuid: string` Message sender's UUID. `nil` if triggered from a /say command
+1. `uuid: string | nil` Message sender's UUID. `nil` if triggered from a /say command
 2. `name: string` Message sender's name. `[say]` if triggered from a /say command
 3. `message: string` The chat message
 4. `isHidden: boolean` Whether or not the message is privately sent to chatboxes
@@ -163,6 +163,7 @@ Sends a toast to the specified player. The design of the toast is the classic no
     player: string = player's name or uuid
 
     utf8: boolean | nil = if strings should be treated as encoded utf8
+    range: number | nil = the range within which the player must be to receive the toast
     prefix: string | nil = change the text that appears inside the brackets at the start of a message. Defaults to "AP".
     brackets: string | nil = used around the prefix
     bracketsColor: string | nil = specifies the color to use for the brackets
@@ -239,6 +240,7 @@ Narrate the message to players around.
 {
     player: string | nil = message will only send to the player when specified
     utf8: boolean | nil = if strings should be treated as encoded utf8
+    range: number | nil = the broadcast range
     delay: boolean | nil = if the narrate message should queued after the previous narrations
 }
 ```

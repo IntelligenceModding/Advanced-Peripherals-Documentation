@@ -12,10 +12,10 @@ All peripherals in AdvancedPeripherals contains these basic methods defined belo
 
 ### getName
 ```
-getName() -> string
+getName() -> string | nil
 ```
 
-Returns the custom name of the peripheral.
+Returns the custom name of the peripheral, or `nil` if none is set.
 
 ---
 
@@ -38,7 +38,7 @@ Returns the configuration of the peripheral.
 Configuration table is in the following format:
 ```
 {
-    [<configuration name>]: string = <configuration value>
+    [<configuration name>]: any = <configuration value>
     operations: table | nil = {
         [<operation name>]: table = {
             name: string = <operation name>
@@ -61,7 +61,7 @@ Configuration table is in the following format:
 peripheralDisabled() -> true
 ```
 
-See [Disabled Peipherals](../guides/disabled_peripherals.md) for more information.
+See [Disabled Peripherals](../guides/disabled_peripherals.md) for more information.
 
 !!! note
     `peripheralDisabled` method only exists when the peripheral is disabled by server config, and it will always return `true`.

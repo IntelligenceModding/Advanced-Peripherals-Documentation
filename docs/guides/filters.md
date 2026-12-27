@@ -6,47 +6,59 @@ comments: true
 
 !!! success "Added in version 1.18.2-0.7.24r and 1.19.3-0.7.23b"
 
-The tables which are added to one of our item/fluid transferring functions are called Item/Fluid Filters. The functions
-use these to find the item you're looking for.
-These can set the item, count, slots, tags, nbt or fingerprint values.
+The tables which are passed to our item, fluid, and chemical functions are called Filters. The functions
+use these to find the resource you're looking for.
+Filters can specify the resource `name` (or `#tag`), `count`/`amount`, `components` (with optional `matcher`), `nbtHash`, `fromSlot`/`toSlot`, and (for generic filter functions) `type`.
 
 ## Syntax
 
-### Item/Fluid Name and Tag
+### Types
 
-The item's/fluid's filter name or tag can be specified with the `name` field.
-The filter will also try to match items with the right nbt values specified in the `components`,
-or `nbtHash` (see CC: T `nbt` attribute) field.
+Functions that accept any resource type (such as `isCraftable`, `isCrafting`, `cancelCraftingTasks`, and `getPatterns` on storage bridges) accept an optional `type` field with value `"item"`, `"fluid"`, or `"chemical"`.  
+When `type` is omitted, the filter infers the type from `name` (required to be specified explicitly when filtering by a `#tag` or with an empty `name`).
+
+### Name and Tag
+
+The item's, fluid's, or chemical's registry name or tag can be specified with the `name` field.
+For item and fluid filters, you can also match component data via `components` or `nbtHash` (see CC: T's `nbt` attribute). (Chemical filters do not support `components` or `nbtHash`.)
 
 This can be a tag or a name. To filter for tags, place a `#` in front of the name.
 
 ```lua
 {
-    name = "minecraft:enchanted_book" -- Will just search for an enchanted book, nbt values are ginored
+    name = "minecraft:enchanted_book" -- Will just search for an enchanted book, component values are ignored
 }
 ```
 
 ```lua
 {
-    name = "#c:ores/gold" -- Will search for the gold ore tag, nbt values are ignored
+    name = "#c:ores/gold" -- Will search for the gold ore tag, component values are ignored
 }
 ```
 
-### Count
+### Count / Amount
 
-The item's/fluid's filter amount can be specified with the `count` field.
-By default it will export unlimited amount.
+- **Item filters** use the `count` field (default: `2147483647`).
+- **Fluid filters** use the `amount` field in millibuckets (default: `2147483647`).
+- **Chemical filters** use the `amount` field in millibuckets (default: `Long.MAX_VALUE`).
 
 ```lua
+-- Item filter
 {
     name = 'minecraft:cobblestone',
-    count = 128000 -- Will try to export 128000 cobblestone to the target inventory. It will transfer less if there is not enough space in the target inventory or if there aren't enough items in the source inventory
+    count = 128000 -- Will try to transfer up to 128000 cobblestone
+}
+
+-- Fluid or chemical filter
+{
+    name = 'minecraft:water',
+    amount = 4000 -- Will try to transfer up to 4000 mB of water
 }
 ```
 
 ### Data Components
 
-The field needs to be a table or an [SNBT](https://minecraft.wiki/w/NBT_format#SNBT_format).
+Available on **item** and **fluid** filters. The `components` field can be a table or an [SNBT](https://minecraft.wiki/w/NBT_format#SNBT_format) string.
 
 ```lua
 {
@@ -58,7 +70,7 @@ The field needs to be a table or an [SNBT](https://minecraft.wiki/w/NBT_format#S
 
 ```lua
 {
-    name = "minecraft:enchanted_book" 
+    name = "minecraft:enchanted_book",
     -- Will search for an enchanted book with the aqua affinity enchantment level 1
     components = {
         ["minecraft:stored_enchantments"] = {
@@ -70,33 +82,44 @@ The field needs to be a table or an [SNBT](https://minecraft.wiki/w/NBT_format#S
 }
 ```
 
-Other AP features also return a `components` key for items which you can directly use as a filter.
+For **item filters**, you can also set the optional `matcher` field to control how `components` are compared:
+
+| `matcher` value | Behavior |
+| --------------- | -------- |
+| `"patch"` (default) | Matches if the item's component patch matches the filter components |
+| `"exact"` | Matches only if all effective components match exactly |
+| `"subset"` | Matches if all specified filter components are present with matching values (other components are ignored) |
+
+Other AP features also return a `components` key for items/fluids which you can directly use in a filter.
 
 ### NBT Hash
 
-`nbtHash` is a field that provides compatibility with CC: T's `nbt` attribute.
+Available on **item** and **fluid** filters. `nbtHash` is a field that provides compatibility with CC: T's `nbt` attribute.
 
 ```lua
 {
-    nbtHash = '' -- will export items without NBT when nbt hash is empty string
+    nbtHash = '' -- will match items without custom component data when nbtHash is empty string
 }
 ```
 
 ### Slots
 
-!!! danger "Only available for item filters"
+!!! info "Available for item and chemical filters"
 
-Slots can be specified with the `toSlot` or `fromSlot` field.
-The inventory manager uses `103-100` for the armor slots helmet to boots and 36 for the offhand.
+1-indexed slots can be specified with the `toSlot` or `fromSlot` field.
+For the [Inventory Manager](../peripherals/inventory_manager.md), player inventory slots are:
 
-Storage systems like the rs or me bridge will ignore these fields if they are used to specify the slot of the system.
-Like `toSlot` if you use it for `importItem`
+- `1`–`36`: Main inventory (`1`–`9` hotbar, `10`–`36` main storage)
+- `37`–`40`: Armor slots (boots, leggings, chestplate, helmet)
+- `41`: Offhand slot
 
-If the slot can't be found or if the slot can't accept this item, the item will not be transferred.
+Storage systems like the RS or ME Bridge will ignore slot fields on the storage system side (e.g. `toSlot` for `importItem` or `fromSlot` for `exportItem`).
+
+If the slot can't be found or can't accept the resource, nothing will be transferred.
 
 ```lua
 {
-    toSlot = 6, -- Tries to move the item to this slot of the target inventory
-    fromSlot = 36, -- Tries to remove the item from the offhand
+    toSlot = 6, -- Tries to move the item to slot 6 of the target inventory
+    fromSlot = 41, -- Tries to remove the item from the player's offhand
 }
 ```

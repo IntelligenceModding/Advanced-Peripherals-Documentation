@@ -6,10 +6,7 @@ comments: true
 
 !!! success "Available in all versions"
 
-This integration works for all blocks with any type of scroll value behaviour. Like the Speed Controller and Creative Motor.
-
-!!! info
-    This integration only works for Speed based scroll value behaviour blocks. So this will not work for blocks like the Smart Funnel.
+This integration works for any Create block with a scroll value behaviour (such as Speed Controller, Creative Motor, Smart Funnel, etc.).
 
 !!! warning "Requirement"
     Requires the [Create](https://www.curseforge.com/minecraft/mc-mods/create) mod to be installed
@@ -40,7 +37,7 @@ Returns the target behaviour value of the block.
 ```
 setScrollValue(value: number) -> nil
 ```
-Sets the target behavious value of the block to the given `value`.
+Sets the target behaviour value of the block to the given `value`.
 
 ---
 

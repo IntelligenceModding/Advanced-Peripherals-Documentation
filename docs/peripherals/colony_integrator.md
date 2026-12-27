@@ -163,7 +163,7 @@ Returns a list of information about every citizen in the colony.
 
 | Citizen                | Description                                             |
 | ---------------------- | ------------------------------------------------------- |
-| id: `string`           | The citizen's ID                                        |
+| id: `number`           | The citizen's ID                                        |
 | uuid: `string`         | The citizen's UUID                                      |
 | name: `string`         | The citizen's name                                      |
 | isChild: `boolean`     | If the citizen is a child                               |
@@ -172,16 +172,17 @@ Returns a list of information about every citizen in the colony.
 | happiness: `number`    | An indicator of how happy the citizen is                |
 | skills: `table`        | A table of skill names to skills where each skill has<br>a `level` and `xp` number |
 | disease: `string?`     | The citizen's current disease                           |
-| bedPos: `table`        | The position of the citizen's bed (has `x`, `y`, `z`)   |
+| bedPos: `table?`       | The position of the citizen's bed (has `x`, `y`, `z`)   |
 | pos: `table`           | The current location of the citizen (has `x`, `y`, `z`) |
 | workBuilding: `table?` | A table of info about the citizen's workplace           |
 | homeBuilding: `table?` | A table of info about the citizen's house               |
 | state: `string`        | A string representing the citizen's current state       |
+| jobStatus: `string`    | The citizen's current job status                        |
 | isIdle: `boolean`      | If the citizen is currently idle                        |
 | isAsleep: `boolean`    | If the citizen is currently asleep                      |
 | isMourning: `boolean`  | If the citizen is currently mourning                    |
 | needsBetterFood: `boolean` | Whether the citizen needs better food               |
-| partener: `number?`    | The citizen't partener's ID, if exists                  |
+| partner: `number?`     | The citizen's partner's ID, if exists                   |
 | children: `table`      | A list of the ids of this citizen's children            |
 | health: `number?`      | The citizen's current health                            |
 | maxHealth: `number?`   | The citizen's max health                                |
@@ -227,7 +228,7 @@ Returns a list of information about all of the visitors in your colony's tavern.
 #### Visitor Properties
 | Visitor                | Description                                                   |
 | ---------------------- | ------------------------------------------------------------- |
-| id: `string`           | The citizen's ID                                              |
+| id: `number`           | The citizen's ID                                              |
 | uuid: `string`         | The citizen's UUID                                            |
 | name: `string`         | The citizen's name                                            |
 | isChild: `boolean`     | If the citizen is a child                                     |
@@ -236,6 +237,7 @@ Returns a list of information about all of the visitors in your colony's tavern.
 | happiness: `number`    | An indicator of how happy the citizen is                      |
 | skills: `table`        | A table of skill names to skills where each skill has<br>a `level` and `xp` number |
 | disease: `string?`     | The citizen's current disease                                 |
+| pos: `table`           | The current location of the visitor (has `x`, `y`, `z`)       |
 | recruitCost: `table`   | The [items][item_stack_object] needed to recruit this visitor |
 
 ---
@@ -265,12 +267,12 @@ Returns a list of details about every building in the colony.
 | guarded: `boolean`      | If the building is currently being guarded        |
 
 #### Structure Properties
-| structure          | Description                                        |
-| ------------------ | -------------------------------------------------- |
-| cornerA: `table`   | The first [corner][position_object] of the bounds  |
-| cornerB: `table`   | The second [corner][position_object] of the bounds |
-| rotation: `string` | The structure's rotation enum                      |
-| mirror: `boolean`  | If the structure has been mirrored                 |
+| structure            | Description                                        |
+| -------------------- | -------------------------------------------------- |
+| cornerA: `table`     | The first [corner][position_object] of the bounds  |
+| cornerB: `table`     | The second [corner][position_object] of the bounds |
+| rotation: `string`   | The structure's rotation enum                      |
+| isMirrored: `boolean`| If the structure has been mirrored                 |
 
 ---
 
@@ -283,22 +285,22 @@ Returns a list of active work orders in the colony.
 #### Work Order Properties
 | Work Order              | Description                                     |
 | ----------------------- | ----------------------------------------------- |
-| id: `string`            | The work order's id                             |
+| id: `number`            | The work order's id                             |
 | pos: `table`            | The work order's [location][position_object]    |
 | type: `string`          | The type of work order                          |
 | displayName: `string`   | The name of work order                          |
 | priority: `number`      | The priority of the work order                  |
 | level: `number`         | The work's current progress                     |
 | targetLevel: `number`   | The work's target level                         |
-| stage: `string`         | The work's current stage                        |
+| stage: `string?`        | The work's current stage                        |
 | isClaimed: `boolean`    | Whether the work order has been claimed         |
 | builderHome: `table?`   | The builder's home (only if claimed)            |
 
 ---
 
-### getResearch
+### getResearches
 ```
-getResearch() -> table
+getResearches() -> table
 ```
 
 Returns a table of all possible colony research as a tree where the root table contains the branch names and their respective research.
@@ -311,13 +313,13 @@ Returns a table of all possible colony research as a tree where the root table c
 | requirements: `table`    | List of requirements for the research      |
 | cost: `table`            | The cost of the research (list of tables)  |
 | researchEffects: `table` | A list of effects provided by the research |
-| status: `number`         | The current research status                |
+| status: `string`         | The current research status                |
 | requiredTime: `number`   | The base research ticks                    |
 | progress: `number`       | Research progress                          |
 | children: `table?`       | A list of any child research               |
 
 #### Requirement Properties
-| Requirememt          | Description                                    |
+| Requirement          | Description                                    |
 | -------------------- | ---------------------------------------------- |
 | type: `string`       | Type of requirement.                           |
 | desc: `string`       | Description of the requirement                 |
@@ -326,7 +328,7 @@ Returns a table of all possible colony research as a tree where the root table c
 ##### Building Requirement Properties
 If the requirement type is `minecolonies:building`, it will have these additional properties:
 
-| requirememt          | Description                     |
+| Requirement          | Description                     |
 | -------------------- | ------------------------------- |
 | building: `string`   | Name of the required building   |
 | level: `number`      | Level of the required building  |
@@ -334,10 +336,17 @@ If the requirement type is `minecolonies:building`, it will have these additiona
 ##### Alternate Buildings Requirement Properties
 If the requirement type is `minecolonies:alternate-building`, it will have these additional properties:
 
-| requirememt          | Description                     |
+| Requirement          | Description                     |
 | -------------------- | ------------------------------- |
 | buildings: `table`   | List of the required buildings  |
 | level: `number`      | Level of the required buildings |
+
+##### Research Requirement Properties
+If the requirement type is `minecolonies:research`, it will have this additional property:
+
+| Requirement          | Description                     |
+| -------------------- | ------------------------------- |
+| researchId: `string` | ID of the required research     |
 
 #### Cost Items Properties
 | Cost Items             | Description                               |
@@ -356,12 +365,12 @@ Returns a list of all of the required resources for a work order. Or nil if the 
 #### Properties
 | resource              | Description                                     |
 | --------------------- | ----------------------------------------------- |
-| item: `string`        | The registry name for the item                  |
+| item: `table`         | The [Item Stack][item_stack_object] object      |
 | displayName: `string` | The display name for the item                   |
 | status: `string`      | The status of this resource                     |
-| needed: `number`      | How much of the resource is needed for the job  |
-| available: `boolean`  | If the resource is currently available          |
-| delivering: `boolean` | If the resource is currently being delivered    |
+| needs: `number`       | How much of the resource is needed for the job  |
+| available: `number`   | How much of the resource is currently available |
+| delivering: `number`  | How much of the resource is being delivered     |
 
 ---
 
@@ -382,27 +391,31 @@ getRequests() -> table
 Returns a list of the colonies current requests.
 
 #### Request Properties
-| request            | Description                                |
-| ------------------ | ------------------------------------------ |
-| id: `string`       | The request's id                           |
-| name: `string`     | The name of the request                    |
-| desc: `string`     | A description about the request            |
-| state: `string`    | The state of the request                   |
-| count: `number`    | The number of the request                  |
-| minCount: `number` | The minimum of the request needed          |
-| target: `string`   | The request's target                       |
-| items: `table`     | A list of items attached to the request    |
+| request               | Description                                                 |
+| --------------------- | ----------------------------------------------------------- |
+| id: `string`          | The request's id                                            |
+| displayName: `string` | The display name of the request                             |
+| description: `string` | A description about the request                             |
+| state: `string`       | The state of the request                                    |
+| count: `number`       | The number of items requested                               |
+| minCount: `number`    | The minimum amount needed                                   |
+| target: `table`       | The request's target [position][position_object] (`x`,`y`,`z`) |
+| items: `table`        | A list of [Item Stack][item_stack_object] objects attached to the request |
 
 #### Item Properties
 
-| item                   | Description                             |
-| ---------------------- | --------------------------------------- |
-| name: `string`         | The registry name of the item           |
-| count: `number`        | The amount of the item                  |
-| maxStackSize: `number` | Maximum stack size for the item type    |
-| displayName: `string`  | The item's display name                 |
-| tags: `table`          | A list of item tags                     |
-| nbt: `table`           | The item's nbt data                     |
+See [Item Stack][item_stack_object] for full details:
+
+| item                   | Description                                            |
+| ---------------------- | ------------------------------------------------------ |
+| name: `string`         | The registry name of the item                          |
+| count: `number`        | The amount of the item                                 |
+| maxStackSize: `number` | Maximum stack size for the item type                   |
+| displayName: `string`  | The item's display name                                |
+| tags: `table`          | A map of item tags (`{ [tag] = true }`)                |
+| prototype: `table`     | Default component data                                 |
+| components: `table`    | The item's component data                              |
+| nbt: `string?`         | CC:T-compatible NBT hash of component data (or `nil`)  |
 
 ---
 

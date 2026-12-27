@@ -25,17 +25,9 @@ The Energy Cell is a block from Powah to receive, store and send energy.
 
 ## Functions
 
-### getName
+### getStoredEnergy
 ```
-getName() -> string
-```
-Returns the name of the peripheral
-
----
-
-### getEnergy
-```
-getEnergy() -> number
+getStoredEnergy() -> number
 ```
 Returns the quantity of stored energy inside the cell.
 

@@ -2,14 +2,19 @@
 comments: true
 ---
 
-# Hotkey Module
+# Keyboard Module
 
 !!! picture inline end
     ![!Image of the Keyboard item](../img/previews/keyboard.png){ align=right }
 
-The Keyboard Module can listen to the same hotkey as [the Hotkey module](./hotkey.md) that players bound in their client.  
-When active, Keyboard Module will forward player's key events to Smart Glasses.  
-In addition, Keyboard Module may also capture player's mouse by invoking `setCaptureMouse(true)`, and then fire corresponding events.
+The Keyboard Module can listen to the same hotkey as [the Hotkey module](./hotkey.md) that players bind in their client.  
+When active, the Keyboard Module forwards the player's `key`, `key_up`, `char`, and `paste` events to Smart Glasses.  
+In addition, the Keyboard Module can capture the player's mouse by invoking `setCaptureMouse(true)`, and fire corresponding mouse events.  
+Outside Smart Glasses, the Keyboard item can also be linked to a ComputerCraft computer block (Shift + Right-Click) and used as a remote keyboard.
+
+| Module ID | Alias |
+| --------- | ----- |
+| `advancedperipherals:keyboard` | `"keyboard"` |
 
 ---
 
@@ -43,14 +48,14 @@ print('Keyboard closed!')
 
 ### player_interaction
 
-Fires when a player pressed a mouse button while keyboard module is capturing mouse.  
+Fires during normal gameplay when the player performs an intercepted attack, use, or pick action.  
 Interactions must be registered by [`setHandlingInteraction`](#sethandlinginteraction) first.
 
 **Values:**
 
 1. `interaction: number` Performing interaction: `1` for attack; `2` for use; `3` for pick.
-2. `block_state: table | nil` Aiming [block](../guides/lua_objects.md#block-state), if exists.
-3. `entity_uuid: string | nil` Aiming entity UUID, if exists.
+2. `block_state: table | nil` Aiming [block](../guides/lua_objects.md#block-state) (with additional `x`, `y`, `z`, and `face` fields), if targeting a block.
+3. `entity_uuid: string | nil` Aiming entity UUID, if targeting an entity.
 
 ```lua linenums="1"
 local event, interaction = os.pullEvent("player_interaction")
@@ -178,4 +183,4 @@ Intercepted interaction will not perform its normal duty, [`player_interaction`]
 ## Changelog/Trivia
 
 **0.8**  
-Added Hotkey Module
+Added Keyboard Module

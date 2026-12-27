@@ -38,7 +38,7 @@ Fires when a player clicks on the block.
 
 ```lua linenums="1"
 local event, peripheralName, uuid, username = os.pullEvent("player_click")
-print("The detector " .. device .. " was clicked by " .. username)
+print("The detector " .. peripheralName .. " was clicked by " .. username)
 ```
 
 ### player_join
@@ -210,8 +210,8 @@ The `posOne` and `posTwo` tables must contain:
 - z: `number`
 
 !!! note
-    The area the detector going to detect is \[x1, x2), \[y1, y2), \[z1, z2).
-    Which means call `getPlayersInCoords({x=x, y=y, z=z}, {x=x, y=y, z=z})` will always return nothing
+    The area encompasses the full blocks from `posOne` to `posTwo` inclusively (`[min, max + 1]` on each axis).
+    Calling `getPlayersInCoords({x=x, y=y, z=z}, {x=x, y=y, z=z})` checks the single block at `(x, y, z)`.
 
 ---
 
@@ -259,7 +259,7 @@ The `posOne` and `posTwo` tables must contain:
 ### isPlayerInCubic
 
 ```
-isPlayerInCubic(w: number, h: number, d: number)
+isPlayerInCubic(w: number, h: number, d: number, username: string) -> boolean
 ```
 
 !!! success "Added in version 0.7r"
@@ -300,7 +300,7 @@ The `posOne` and `posTwo` tables must contain:
 ### isPlayersInCubic
 
 ```
-isPlayersInCubic(w: number, h: number, d: number)
+isPlayersInCubic(w: number, h: number, d: number) -> boolean
 ```
 
 !!! success "Added in version 0.7r"

@@ -25,17 +25,9 @@ The Solar Panel is a block from Powah to generate power given direct exposure to
 
 ## Functions
 
-### getName
+### getStoredEnergy
 ```
-getName() -> string
-```
-Returns the name of the peripheral
-
----
-
-### getEnergy
-```
-getEnergy() -> number
+getStoredEnergy() -> number
 ```
 Returns the quantity of stored energy inside the Solar Panel.
 

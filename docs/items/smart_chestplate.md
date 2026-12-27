@@ -7,9 +7,10 @@ comments: true
 !!! picture inline end
     ![!Image of the Smart Chestplate item](../img/previews/smart_chestplate.png){ align=right }
 
-The Smart Chestplate is an advanced chestplate that have give wearer extra programmable arms.
+The Smart Chestplate is an advanced chestplate that gives the wearer 5 extra programmable arms (Smart Hands), each with its own inventory slot and a 10-block reach relative to the wearer's eyes.
 
-The functions below exists in `smartglasses` API, which require a [Smart Glasses](./smart_glasses.md) to operate.
+The functions below exist in the `smartglasses` API, which requires wearing [Smart Glasses](./smart_glasses.md) to operate.  
+In addition to the high-level `wrapSmartHand(index)` wrapper, low-level functions `smartHandPos`, `smartHandMove`, `smartHandDropItem`, `smartHandSuckItem`, `smartHandAttack`, `smartHandDig`, and `smartHandUse` are exposed directly on `smartglasses`.
 
 ---
 
@@ -35,19 +36,19 @@ lists Smart Chestplate inventory.
 
 ### smartChestImportItem
 ```
-smartChestImportItem(filter: table | nil) -> int | (nil, string)
+smartChestImportItem(filter: table | nil) -> number | (nil, string)
 ```
 
-import an item from owner's inventory into Smart Chestplate.
+Imports items from the owner's inventory into the Smart Chestplate.
 
 ---
 
 ### smartChestExportItem
 ```
-smartChestExportItem(filter: table | nil) -> int | (nil, string)
+smartChestExportItem(filter: table | nil) -> number | (nil, string)
 ```
 
-export an item to owner's inventory from Smart Chestplate.
+Exports items from the Smart Chestplate to the owner's inventory.
 
 ---
 
@@ -56,46 +57,46 @@ export an item to owner's inventory from Smart Chestplate.
 wrapSmartHand(index: number) -> table
 ```
 
-wrap a Smart Hand on Smart Chestplate.
+Wraps a Smart Hand on the Smart Chestplate.
 
-`index` should be in range of `[1, <handsCount>]`.
-If index excessed the range, it will not throw an error immediately, but may fail on later operations.
+`index` should be in the range `[1, <handsCount>]` (1–5).
+If `index` exceeds the range, it will not throw an error immediately, but later operations will fail with `"HAND_DOES_NOT_EXISTS"`.
 
 #### hand.getIndex
 ```
 getIndex() -> number
 ```
 
-get the Smart Hand's index.
+Returns the Smart Hand's index.
 
 #### hand.getItem
 ```
 getItem() -> table | nil
 ```
 
-returns the Smart Hand's currently holding item.
+Returns the item currently held by the Smart Hand, or `nil` if empty.
 
 #### hand.importItem
 ```
-importItem(filter: table) -> number | (nil, string)
+importItem(filter: table | nil) -> number | (nil, string)
 ```
 
-import an item from owner's inventory into the Smart Hand.
+Imports an item from the owner's inventory into the Smart Hand.
 
 #### hand.exportItem
 ```
-exportItem(filter: table) -> number | (nil, string)
+exportItem(filter: table | nil) -> number | (nil, string)
 ```
 
-export an item to owner's inventory from the Smart Hand.
+Exports an item from the Smart Hand to the owner's inventory.
 
 #### hand.getPos
 ```
-getPos() -> number, number, number, number, number
+getPos() -> (number, number, number, number, number) | (nil, string)
 ```
 
-returns the Smart Hand's current position relative to Smart Glasses.  
-values are `x`, `y`, `z`, `pitch`, `yaw`
+Returns the Smart Hand's current position relative to the wearer's eyes, or `nil` and an error message.  
+Values are `x`, `y`, `z`, `pitch`, `yaw`.
 
 #### hand.setPos
 ```
@@ -103,7 +104,8 @@ setPos(x: number, y: number, z: number) -> true | (false, string)
 setPos(pos: table) -> true | (false, string)
 ```
 
-move the Smart Hand's to target position relative to Smart Glasses.  
+Moves the Smart Hand to the target position relative to the wearer's eyes (clamped within a 10-block radius).  
+When passing a `pos` table, if any of `x`, `y`, or `z` is specified, all three must be provided.
 
 `pos`:
 ```lua
@@ -118,39 +120,42 @@ move the Smart Hand's to target position relative to Smart Glasses.
 
 #### hand.suck
 ```
-suck(count: number | nil, filter: string | nil) -> number | (nil, string)
+suck([count: number][, filter: string]) -> number | (nil, string)
 ```
 
-collect items around the Smart Hand.
+Collects dropped items and pickupable arrows around the Smart Hand.  
+`count` and `filter` are optional and may be passed in either order.  
+`filter` is an **entity type ID** (e.g. `"minecraft:item"`) or an entity tag starting with `#` (not an item ID).
 
 #### hand.drop
 ```
 drop(count: number | nil) -> number | (nil, string)
 ```
 
-drop items from the Smart Hand.
+Drops items from the Smart Hand.
 
 #### hand.attack
 ```
 attack(options: table | nil) -> true | (nil, string)
 ```
 
-let Smart Hand perform attack action.
+Lets the Smart Hand perform an attack action (requires holding an item/tool).
 
 `options`:
 ```lua
 {
     sneak = boolean, -- attack with sneaking flag
-    ground = boolean, -- simulate attack on ground, required for some weapons special ability (e.g. sweeping edge)
+    ground = boolean, -- simulate attack on ground, required for some weapons' special abilities (e.g. sweeping edge)
 }
 ```
 
 #### hand.dig
 ```
-dig(options: table | nil) -> true | (nil, string)
+dig(options: table | nil) -> true | number | (nil, string)
 ```
 
-let Smart Hand perform dig action.
+Lets the Smart Hand perform a dig action (requires holding a tool).  
+Returns `true` when the block is broken, a progress number in `(0, 1)` while breaking a block over multiple calls, or `nil` and an error message.
 
 `options`:
 ```lua
@@ -161,10 +166,11 @@ let Smart Hand perform dig action.
 
 #### hand.use
 ```
-use(options: table | nil) -> true | (nil, string)
+use(options: table | nil) -> (boolean, string) | (nil, string)
 ```
 
-let Smart Hand perform use action.
+Lets the Smart Hand perform a use/right-click action.  
+Returns `consumesAction` (`boolean`) and the Minecraft `InteractionResult` name (`string`), or `nil` and an error message.
 
 `options`:
 ```lua

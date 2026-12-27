@@ -25,9 +25,9 @@ The Distance Detector can measure the distance between the peripheral and a obje
 
 ## Functions
 
-### laserVisibility
+### getLaserVisibility
 ```
-laserVisibility() -> boolean
+getLaserVisibility() -> boolean
 ```
 
 Returns if the laser is currently visible by players.
@@ -43,9 +43,9 @@ Sets if the laser should be visible by players.
 
 ---
 
-### ignoresTransparency
+### getIgnoreTransparent
 ```
-ignoresTransparency() -> boolean
+getIgnoreTransparent() -> boolean
 ```
 
 Returns if the laser is currently ignoring transparent blocks, such as glasses.
@@ -61,27 +61,27 @@ Sets if the laser should ignore transparent blocks.
 
 ---
 
-### detectsEntities
+### detectingEntities
 ```
-detectsEntities() -> boolean
+detectingEntities() -> boolean
 ```
 
 Returns if the laser is detecting entities.
 
 ---
 
-### detectsBlocks
+### detectingBlocks
 ```
-detectsBlocks() -> boolean
+detectingBlocks() -> boolean
 ```
 
 Returns if the laser is detecting blocks.
 
 ---
 
-### detectionMode
+### getDetectionMode
 ```
-detectionMode() -> string, number
+getDetectionMode() -> string, number
 ```
 
 Returns if the laser's detection mode.  
@@ -99,9 +99,9 @@ Sets the laser's detection mode, `value` may be either string code or number cod
 
 ---
 
-### distance
+### getDistance
 ```
-distance() -> number
+getDistance() -> number
 ```
 
 Returns the last distance between the peripheral and the first obstructing object. `-1` if nothing is detected within the max range.
@@ -117,9 +117,9 @@ Calculates and returns the current distance between the peripheral and the first
 
 ---
 
-### shouldCalculatePeriodically
+### getCalculatePeriodically
 ```
-shouldCalculatePeriodically() -> boolean
+getCalculatePeriodically() -> boolean
 ```
 
 Returns if the laser will automatically recheck distance.
@@ -135,9 +135,9 @@ Sets if the laser should automatically recheck distance.
 
 ---
 
-### maxRange
+### getMaxRange
 ```
-maxRange() -> number
+getMaxRange() -> number
 ```
 
 Returns the max distance the laser will try to detect.

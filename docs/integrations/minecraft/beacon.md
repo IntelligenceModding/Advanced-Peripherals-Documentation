@@ -5,7 +5,7 @@ comments: true
 # Beacon
 
 !!! picture inline end
-    ![!Image of the Beacon block](../img/previews/beacon.png){ align=right }
+    ![!Image of the Beacon block](../../img/previews/beacon.png){ align=right }
 
 A [Beacon](https://minecraft.fandom.com/wiki/Beacon) is a block that projects a light beam skyward and can provide status effects such as Speed, Jump Boost, Haste, Regeneration, Resistance, or Strength to nearby players.
 
@@ -37,7 +37,7 @@ Returns the level of the Beacon.
 ```
 getPrimaryEffect() -> string
 ```
-Returns the registry name of the beacon's primary effect.
+Returns the registry name of the beacon's primary effect, or `"none"` if none is active.
 
 ---
 
@@ -45,7 +45,7 @@ Returns the registry name of the beacon's primary effect.
 ```
 getSecondaryEffect() -> string
 ```
-Returns the registry name of the beacon's secondary effect.
+Returns the registry name of the beacon's secondary effect, or `"none"` if none is active.
 
 ---
 

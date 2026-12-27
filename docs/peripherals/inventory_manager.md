@@ -75,14 +75,18 @@ Returns the contents of the player's inventory as a map of `slot` -> `item`.
 
 #### Item Properties
 
-| item                   | Description                             |
-| ---------------------- | --------------------------------------- |
-| name: `string`         | The registry name of the item           |
-| count: `number`        | The amount of the item                  |
-| maxStackSize: `number` | Maximum stack size for the item type    |
-| displayName: `string`  | The item's display name                 |
-| tags: `table`          | A list of item tags                     |
-| components: `table`    | The item's component data               |
+See [Item Stack](../guides/lua_objects.md#item-stack) for full details:
+
+| item                   | Description                                           |
+| ---------------------- | ----------------------------------------------------- |
+| name: `string`         | The registry name of the item                         |
+| count: `number`        | The amount of the item                                |
+| maxStackSize: `number` | Maximum stack size for the item type                  |
+| displayName: `string`  | The item's display name                               |
+| tags: `table`          | A map of item tags (`{ [tag] = true }`)               |
+| prototype: `table`     | Default component data                                |
+| components: `table`    | The item's component data                             |
+| nbt: `string?`         | CC:T-compatible NBT hash of component data (or `nil`) |
 
 ---
 
@@ -100,7 +104,7 @@ Result format:
 ```
 {
     [<slot name>]: string = {
-        [<slot>]: number = <item>: table
+        [<slot>]: number = <item>: table -- includes `isActive: boolean`
     }
 }
 ```
@@ -109,44 +113,44 @@ Result format:
 
 ### importItem
 ```
-importItem(fromName: string, filter: table) -> number
+importItem(fromName: string, filter: table | nil) -> number | (nil, string)
 ```
 
-Adds items to the player's inventory and returns the amount of the item added.
+Adds items to the player's inventory and returns the amount of items added, or `nil` and an error message if the filter could not be parsed.
 
-`fromName` is the source inventory's peripheral name.
-`filter` is an item filter to define how to move items.
+`fromName` is the source inventory's peripheral name (or `"@"` for the player's own inventory).  
+`filter` is an optional item filter to define how to move items. Player inventory slots are 1-indexed: `1`–`36` main inventory, `37`–`40` armor (boots to helmet), `41` offhand.
 
 ```lua linenums="1"
 local manager = peripheral.find("inventory_manager")
 
--- Add 32 cobblestone to the players offhand slot from the block above
-manager.importItem("@up", {name="minecraft:cobblestone", toSlot=36, count=32})
+-- Add 32 cobblestone to the player's offhand slot from the block above
+manager.importItem("@up", {name="minecraft:cobblestone", toSlot=41, count=32})
 ```
 
 ---
 
 ### importCuriosItem
 ```
-importCuriosItem(slotName: string, fromName: string, filter: table) -> number
+importCuriosItem(slotName: string, fromName: string, filter: table | nil) -> number | (nil, string)
 ```
 
 !!! warning "Requirement"
     Requires the [Curios API mod](https://modrinth.com/mod/curios) to be installed
 
-Adds items from the player's curios inventory and returns the amount of the item added.
+Adds items into the player's curios inventory and returns the amount of items added, or `nil` and an error message on filter error.
 
 ---
 
 ### exportItem
 ```
-exportItem(toName: string, filter: table) -> number
+exportItem(toName: string, filter: table | nil) -> number | (nil, string)
 ```
 
-Removes items from the player's inventory and returns the amount of the item removed.
+Removes items from the player's inventory and returns the amount of items removed, or `nil` and an error message if the filter could not be parsed.
 
-`toName` is the target inventory's peripheral name.
-`filter` is an item filter to define how to move items.
+`toName` is the target inventory's peripheral name (or `"@"` for the player's own inventory).  
+`filter` is an optional item filter to define how to move items.
 
 !!! tip
     You can use both relative (`@right`, `@left`, `@front`, `@back`, `@top`, `@bottom`) and cardinal (`@north`, `@south`, `@east`, `@west`, `@up`, `@down`) directions for the `toName` argument to refer to an inventory directly relative to the inventory manager block.
@@ -163,22 +167,22 @@ manager.exportItem("@up", {name="minecraft:cobblestone", toSlot=3, fromSlot=1, c
 
 ### exportCuriosItem
 ```
-exportCuriosItem(slotName: string, toName: string, filter: table) -> number
+exportCuriosItem(slotName: string, toName: string, filter: table | nil) -> number | (nil, string)
 ```
 
 !!! warning "Requirement"
     Requires the [Curios API mod](https://modrinth.com/mod/curios) to be installed
 
-Removes items from the player's curios inventory and returns the amount of the item added.
+Removes items from the player's curios inventory and returns the amount of items removed, or `nil` and an error message on filter error.
 
 ---
 
 ### wrapStorageItem
 ```
-wrapStorageItem(slot: number) -> table
+wrapStorageItem(slot: number) -> table | nil
 ```
 
-Returns the wrapped operations of a storage item (e.g. backpack, bucket).
+Returns the wrapped operations of a storage item (e.g. backpack, bucket), or `nil` if the slot does not contain a supported storage item.
 
 #### Wrapped Operations
 
@@ -188,30 +192,30 @@ Returns the wrapped operations of a storage item (e.g. backpack, bucket).
 | `isItemStorage(): boolean`  | If item operations are valid to perform on this item.  |
 | `isFluidStorage(): boolean` | If fluid operations are valid to perform on this item. |
 
-| Item operation                                    | Description                                                  |
-| ------------------------------------------------- | ------------------------------------------------------------ |
-| `size(): number`                                  | Returns the inventory size of the storage item.              |
-| `list(): table`                                   | List the available item in the storage item.                 |
-| `importItem(name: string, filter: table): number` | Pull items from an inventory peripheral to the storage item. |
-| `exportItem(name: string, filter: table): number` | Push items from the storage item to an inventory peripheral. |
+| Item operation                                                              | Description                                                  |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `size()` -> `number`                                                        | Returns the inventory size of the storage item.              |
+| `list()` -> `table`                                                         | List the available items in the storage item.                |
+| `importItem(name: string[, filter: table])` -> `number` \| `(nil, string)`  | Pull items from an inventory peripheral to the storage item. |
+| `exportItem(name: string[, filter: table])` -> `number` \| `(nil, string)`  | Push items from the storage item to an inventory peripheral. |
 
-| Fluid operation                                    | Description                                                     |
-| -------------------------------------------------- | --------------------------------------------------------------- |
-| `tanks(): table`                                   | List the available tanks in the storage item.                   |
-| `importFluid(name: string, filter: table): number` | Pull fluid from a fluid storage peripheral to the storage item. |
-| `exportFluid(name: string, filter: table): number` | Push fluid from the storage item to a fluid storage peripheral. |
+| Fluid operation                                                             | Description                                                     |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `tanks()` -> `table`                                                        | List the available tanks in the storage item.                   |
+| `importFluid(name: string[, filter: table])` -> `number` \| `(nil, string)` | Pull fluid from a fluid storage peripheral to the storage item. |
+| `exportFluid(name: string[, filter: table])` -> `number` \| `(nil, string)` | Push fluid from the storage item to a fluid storage peripheral. |
 
 ---
 
 ### wrapCuriosStorageItem
 ```
-wrapCuriosStorageItem(slotName: number, slot: number) -> table
+wrapCuriosStorageItem(slotName: string, slot: number) -> table | nil
 ```
 
 !!! warning "Requirement"
     Requires the [Curios API mod](https://modrinth.com/mod/curios) to be installed
 
-Returns the wrapped operations of a storage item (e.g. backpack, bucket) in curios inventory.
+Returns the wrapped operations of a storage item (e.g. backpack, bucket) in the curios inventory, or `nil` if not found or not a storage item.
 
 ---
 
@@ -254,19 +258,19 @@ Returns the player's selected slot.
 
 ### getItemInHand
 ```
-getItemInHand() -> table
+getItemInHand() -> table | nil
 ```
 
-Returns the item in the player's main hand.
+Returns the item in the player's main hand (including `slot`), or `nil` if empty.
 
 ---
 
 ### getItemInOffHand
 ```
-getItemInOffHand() -> table
+getItemInOffHand() -> table | nil
 ```
 
-Returns the item in the player's off hand.
+Returns the item in the player's off hand, or `nil` if empty.
 
 ---
 

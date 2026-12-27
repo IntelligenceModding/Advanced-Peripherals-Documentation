@@ -25,17 +25,9 @@ The Ender Cell is a block from Powah to receive, store, and send energy on speci
 
 ## Functions
 
-### getName
+### getStoredEnergy
 ```
-getName() -> string
-```
-Returns the name of the peripheral
-
----
-
-### getEnergy
-```
-getEnergy() -> number
+getStoredEnergy() -> number
 ```
 Returns the quantity of stored energy inside the cell.
 
@@ -49,15 +41,15 @@ Returns the maximum quantity of storable energy inside the cell.
 
 ---
 
-### getChannel()
+### getChannel
 ```
 getChannel() -> number
 ```
-Returns the channel the Ender Cell is set to. A number from 1 to `getMaxChannels()`.
+Returns the channel the Ender Cell is set to (0-indexed, starting at `0`).
 
 ---
 
-### getMaxChannels()
+### getMaxChannels
 ```
 getMaxChannels() -> number
 ```
@@ -65,11 +57,11 @@ Returns the maximum number of channels of the Ender Cell set in the Powah config
 
 ---
 
-### setChannel()
+### setChannel
 ```
-setChannel(channel: number) -> void
+setChannel(channel: number) -> nil
 ```
-Sets the channel of the Ender cell to `channel`. `channel` must be a number between 1 to `getMaxChannels()`. Does not change the channel if `channel` is invalid.
+Sets the channel of the Ender Cell to `channel` (0-indexed, clamped to the valid range `0` to `11`).
 
 ---
 

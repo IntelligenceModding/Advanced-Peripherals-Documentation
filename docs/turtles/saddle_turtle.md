@@ -13,7 +13,29 @@ The Saddle Turtle allow you to capture an entity or a player on to the turtle.
 
 ---
 
+<center markdown>
+
+| Peripheral Name | Interfaces with | Has events | Introduced in |
+| --------------- | --------------- | ---------- | ------------- |
+| saddle          | Entities        | Yes        | 0.8           |
+
+</center>
+
+---
+
 ## Events
+
+### saddle_capture
+
+Fires when a turtle captures a creature on its saddle.
+
+---
+
+### saddle_release
+
+Fires when a turtle releases a creature from its saddle (or when the rider dismounts).
+
+---
 
 ### saddle_control
 
@@ -64,10 +86,10 @@ Check if the turtle has a rider.
 
 ### getRider
 ```
-getRider(detailed: boolean) -> table | (nil, string)
+getRider([detailed: boolean]) -> table | (nil, string)
 ```
 
-Get the rider's information.
+Get the rider's information. If `detailed` is `true`, returns detailed entity information (defaults to `false`).
 
 ---
 

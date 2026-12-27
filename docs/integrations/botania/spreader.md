@@ -4,10 +4,11 @@ comments: true
 
 # Mana Spreader
 
-!!! success "Available in all versions"
+!!! danger "Not Available in 0.8 (1.21.1)"
+    Botania integration is currently not available in Advanced Peripherals 0.8 (`1.21.1`). This page is kept for historical reference.
 
 !!! picture inline end
-    ![!Image of the Mana Spreader block](../img/previews/mana_spreader.png){ align=right }
+    ![!Image of the Mana Spreader block](../../img/previews/mana_spreader.png){ align=right }
 
 Mana Spreaders are used to transfer mana from one source to another.
 

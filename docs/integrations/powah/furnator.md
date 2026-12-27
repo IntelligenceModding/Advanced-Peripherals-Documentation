@@ -25,17 +25,9 @@ The Furnator is a block from Powah to generate power given a fuel source.
 
 ## Functions
 
-### getName
+### getStoredEnergy
 ```
-getName() -> string
-```
-Returns the name of the peripheral
-
----
-
-### getEnergy
-```
-getEnergy() -> number
+getStoredEnergy() -> number
 ```
 Returns the quantity of stored energy inside the Furnator.
 
@@ -65,11 +57,11 @@ Returns the percentage of stored carbon (fuel) inside the Furnator.
 
 ---
 
-### getInventory
+### getFuelSlot
 ```
-getInventory() -> table
+getFuelSlot() -> table | nil
 ```
-Returns a table containing the ItemStack infos of the item inside the Furnator.
+Returns an [Item Stack](../../guides/lua_objects.md#item-stack) table for the item in the Furnator's fuel slot, or `nil` if empty.
 
 ---
 

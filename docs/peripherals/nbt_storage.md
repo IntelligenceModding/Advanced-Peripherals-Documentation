@@ -36,10 +36,10 @@ Returns the NBT data stored in the block.
 
 ### save
 ```
-save(data: string | table) -> boolean | nil, string
+save(data: string | table) -> true | (false, string)
 ```
 
-Writes NBT data into the block and returns true if the data is successfully written. Otherwise it returns nil and an error message.  
+Writes NBT data into the block and returns `true` if the data is successfully written. Otherwise it returns `false` and an error message.  
 If the `data` is a string, it will be parsed as [SNBT format](https://minecraft.wiki/w/NBT_format#SNBT_format).
 
 ```lua linenums="1"
@@ -49,7 +49,7 @@ storage.save({
     specialString = "A super special string"
 })
 
-local nbt = storage.read()
+local nbt = storage.load()
 -- prints "A super special string"
 print(nbt.specialString)
 ```

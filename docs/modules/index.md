@@ -6,8 +6,17 @@ comments: true
 
 Modules are used in [Smart Glasses](../items/smart_glasses.md).
 
-You may access all modules via `smartglasses.modules`.
-Alternatively, you can access them via `peripheral.wrap('back')` (not recommended).
+You may access all modules via `smartglasses.modules` (or run the built-in `glasses_modules` shell program to list equipped modules).
+Alternatively, you can access the underlying `smart_glasses` peripheral via `peripheral.wrap('back')` (exposing `getModules()`, `hasModule(id)`, and `getModule(id)` — not recommended for normal scripts).
+
+Built-in modules:
+
+| Module | ID | Alias |
+| ------ | -- | ----- |
+| [Hotkey Module](./hotkey.md) | `advancedperipherals:hotkey` | `nil` |
+| [Keyboard Module](./keyboard.md) | `advancedperipherals:keyboard` | `"keyboard"` |
+| [Night Vision Module](./night_vision.md) | `advancedperipherals:night_vision` | `"nightVision"` |
+| [Overlay Module](./overlay.md) | `advancedperipherals:overlay` | `"overlay"` |
 
 List all modules:
 ```lua linenums="1"
@@ -30,9 +39,9 @@ smartglasses.modules.nightVision.enableNightVision(false) -- use module alias na
 ```
 
 !!! note
-    It is recommend to locate module by its full ID (e.g. `smartglasses.modules['advancedperipherals:overlay']`),
-    instead of using alias (e.g. `smartglasses.modules.overlay`). Due to alias may sliently conflict with other addons.  
-    Alias is best being used during temperatory test and/or in the interactive Lua shell.
+    It is recommended to locate a module by its full ID (e.g. `smartglasses.modules['advancedperipherals:overlay']`),
+    instead of using its alias (e.g. `smartglasses.modules.overlay`), because aliases may silently conflict with other addons.  
+    Aliases are best used during temporary testing and/or in the interactive Lua shell.
 
 ---
 

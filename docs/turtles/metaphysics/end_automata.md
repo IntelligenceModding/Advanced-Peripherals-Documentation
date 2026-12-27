@@ -7,7 +7,7 @@ comments: true
 !!! picture inline end
     ![!Image of the End Automata Upgrade](../../img/previews/end_automata.png){ align=right }
 
-End automata is a turtle with an End Mechanic Soul upgrade. This upgrade has all of the abilities of a [Weak Automata](./weak_automata.md) plus its own additional abilites:  
+End automata is a turtle with an End Mechanic Soul upgrade. This upgrade has all of the abilities of a [Weak Automata](./weak_automata.md) (except `feedSoul`) plus its own additional abilities:  
 • Teleport between saved locations  
 • Save a location as a warp point
 
@@ -17,9 +17,9 @@ End automata is a turtle with an End Mechanic Soul upgrade. This upgrade has all
 
 <center markdown>
 
-| Peripheral Name | Interfaces with | Has events | Introduced in |
-| --------------- | --------------- | ---------- | ------------- |
-| end_automata    | World           | No         | 0.7r          |
+| Peripheral Name         | Interfaces with | Has events | Introduced in |
+| ----------------------- | --------------- | ---------- | ------------- |
+| end_automata, automata  | World           | Yes        | 0.7r          |
 
 </center>
 
@@ -55,11 +55,11 @@ print(message)
 
 ## Functions
 
-### points
+### listPoints
 ```
-points() -> table | nil, string
+listPoints() -> table
 ```
-Returns a list of all saved points and their names
+Returns a list of all saved point names.
 
 ---
 
@@ -86,14 +86,6 @@ Returns true if the warp point exists and is successfully removed, or nil and an
 distanceToPoint(name: string) -> number | nil, string
 ```
 Returns the distance from the turtle's current location to the location of the point using the [Manhattan distance formula](https://en.wikipedia.org/wiki/Taxicab_geometry). If the operation fails or the point does not exist then nil and an error message will be returned.
-
----
-
-### getWarpCooldown
-```
-getWarpCooldown() -> number
-```
-Returns the current cooldown for warp operations.
 
 ---
 
@@ -125,7 +117,7 @@ If a portal is detected, a table with target dimension's information will be ret
 | Field      | Type      | Description |
 | ---------- | --------- | ----------- |
 | `name`     | `string`  | Target dimension's ID |
-| `pos`      | `string`  | Position after teleport |
+| `pos`      | `table`   | Position after teleport (`{ x, y, z }`) |
 | `facing`   | `string`  | Facing direction after teleport |
 | `costs`    | `number`  | Costs to active teleport |
 | `canSpawn` | `boolean` | `true` if the destination is not blocked so turtle can perform the teleport, `false` otherwise. |
@@ -139,6 +131,29 @@ activePortalWarp(warpId: string) -> true | nil, string
 ```
 Active a portal and teleport through it.  
 Can only be invoked in a short period after `preparePortalWarp` returns the `warpId`.
+
+---
+
+## Events
+
+### portal_prepare
+
+Fires when a turtle detects a portal to cross during `preparePortalWarp`.
+
+**Values:**
+
+1. `data: table` Target portal information (same table returned by `preparePortalWarp`).
+
+---
+
+### portal_prepare_failed
+
+Fires when a turtle fails to find or prepare a portal to cross during `preparePortalWarp`.
+
+**Values:**
+
+1. `warpId: string` The transport ID.
+2. `error: string` The error message.
 
 ---
 

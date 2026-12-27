@@ -25,17 +25,9 @@ The Magmator is a block from Powah to generate power from a fluid heat source (l
 
 ## Functions
 
-### getName
+### getStoredEnergy
 ```
-getName() -> string
-```
-Returns the name of the peripheral
-
----
-
-### getEnergy
-```
-getEnergy() -> number
+getStoredEnergy() -> number
 ```
 Returns the quantity of stored energy inside the Magmator.
 
@@ -57,19 +49,11 @@ Returns true if the Magmator is currently burning (generating energy from the fl
 
 ---
 
-### getTankCapacity
+### getFuelTank
 ```
-getTankCapacity() -> number
+getFuelTank() -> table | nil
 ```
-Returns the overall capacity of the Magmator tank.
-
----
-
-### getFluidInTank
-```
-getFluidInTank() -> number
-```
-Returns the stored volume (mb) of fluid inside the Magmator tank.
+Returns a [Fluid Stack](../../guides/lua_objects.md#fluid-stack) table for the fluid inside the Magmator tank, or `nil` if empty.
 
 ---
 

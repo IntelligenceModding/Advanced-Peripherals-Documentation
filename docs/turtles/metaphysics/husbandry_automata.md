@@ -7,7 +7,7 @@ comments: true
 !!! picture inline end
     ![!Image of the Husbandry Automata Upgrade](../../img/previews/husbandry_automata.png){ align=right }
 
-Husbandry automata is a turtle with a Husbandry Mechanic Soul upgrade. This upgrade has all of the abilities of a [Weak Automata](./weak_automata.md) plus some additional abilites:  
+Husbandry automata is a turtle with a Husbandry Mechanic Soul upgrade. This upgrade has all of the abilities of a [Weak Automata](./weak_automata.md) (except `feedSoul`) plus some additional abilities:  
 • Use items on animals  
 • Get information about an animal  
 • Scan for nearby animals  
@@ -19,9 +19,9 @@ Husbandry automata is a turtle with a Husbandry Mechanic Soul upgrade. This upgr
 
 <center markdown>
 
-| Peripheral Name    | Interfaces with | Has events | Introduced in |
-| ------------------ | --------------- | ---------- | ------------- |
-| husbandry_automata | World           | No         | 0.7r          |
+| Peripheral Name              | Interfaces with | Has events | Introduced in |
+| ---------------------------- | --------------- | ---------- | ------------- |
+| husbandry_automata, automata | World           | No         | 0.7r          |
 
 </center>
 
@@ -61,35 +61,57 @@ print(message)
 
 ### useOnAnimal
 ```
-useOnAnimal() -> (true | nil), string
+useOnAnimal([options: table]) -> (boolean, string) | (nil, string)
 ```
 Tries to use the currently selected item on the animal in front of the turtle.  
-Returns true and the interaction result as a string or if it fails it returns nil and an error message.
+Returns `true` and the interaction result on success, `false` and the interaction result if not consumed, or `nil` and an error message if the operation fails.
+
+#### `options` properties
+
+| name  | type            | Description                                                                     | Default |
+| ----- | --------------- | ------------------------------------------------------------------------------- | ------- |
+| pitch | `number | nil`  | Relative pitch degrees, negative means to look up, positive means to look down  | `0`     |
+| yaw   | `number | nil`  | Relative yaw degrees, negative means to turn left, positive means to turn right | `0`     |
+| sneak | `boolean | nil` | Sneak while interacting                                                         | `false` |
 
 ---
 
 ### inspectAnimal
 ```
-inspectAnimal() -> table | nil, string
+inspectAnimal([options: table]) -> table | nil, string
 ```
-Returns information about the animal that is in front of the turtle or nil and an error message.
+Returns information about the animal that is in front of the turtle or `nil` and an error message.
+
+#### `options` properties
+
+| name  | type           | Description                                                                     | Default |
+| ----- | -------------- | ------------------------------------------------------------------------------- | ------- |
+| pitch | `number | nil` | Relative pitch degrees, negative means to look up, positive means to look down  | `0`     |
+| yaw   | `number | nil` | Relative yaw degrees, negative means to turn left, positive means to turn right | `0`     |
 
 ---
 
 ### searchAnimals
 ```
-searchAnimals() -> table | nil, string
+searchAnimals([detailed: boolean]) -> table
 ```
-Returns a list of the animals around the turtle or nil and an error message.
+Returns a list of the animals around the turtle. If `detailed` is `true`, returns detailed entity information (defaults to `false`).
 
 ---
 
 ### captureAnimal
 ```
-captureAnimal() -> true | nil, string
+captureAnimal([options: table]) -> true | nil, string
 ```
 If an animal is in front of the turtle that animal will be captured and stored in the turtle.  
-Returns true if an animal is captured or nil and an error message.
+Returns `true` if an animal is captured or `nil` and an error message.
+
+#### `options` properties
+
+| name  | type           | Description                                                                     | Default |
+| ----- | -------------- | ------------------------------------------------------------------------------- | ------- |
+| pitch | `number | nil` | Relative pitch degrees, negative means to look up, positive means to look down  | `0`     |
+| yaw   | `number | nil` | Relative yaw degrees, negative means to turn left, positive means to turn right | `0`     |
 
 ---
 
@@ -97,15 +119,15 @@ Returns true if an animal is captured or nil and an error message.
 ```
 releaseAnimal() -> true | nil, string
 ```
-Returns true if it releases the stored animal or nil and an error message.
+Returns `true` if it releases the stored animal or `nil` and an error message.
 
 ---
 
 ### getCapturedAnimal
 ```
-getCapturedAnimal() -> table | nil, string
+getCapturedAnimal([detailed: boolean]) -> table | nil, string
 ```
-Returns a table of information about the stored animal or nil and an error message.
+Returns a table of information about the stored animal or `nil` and an error message. If `detailed` is `true`, returns detailed entity information (defaults to `false`).
 
 ---
 

@@ -52,7 +52,7 @@ Returns the registry name of the block (ex. `minecraft:dirt`), or `nil` if nothi
 ```lua linenums="1"
 local reader = peripheral.find("block_reader")
 
-print("There is a " .. read.getBlockName() .. " in front.")
+print("There is a " .. reader.getBlockName() .. " in front.")
 ```
 
 ---
@@ -96,7 +96,7 @@ end
 
 ### hasBlockEntity
 ```
-hasBlockEntity() -> boolean | nil
+hasBlockEntity() -> boolean
 ```
 
 Returns whether the block is a block entity or not
