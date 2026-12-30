@@ -704,7 +704,7 @@ patterns = bridge.getPatterns()
 isCraftable(filter: table) -> boolean | (nil, string)
 ```
 
-Returns true if there is a pattern for the provided filter or nil if there was an issue with parsing the filter.
+Returns true if the resource matching the filter can be crafted by the storage system (including AE2 crafting emitters), or nil if the filter could not be parsed.
 The filter can be an item filter, a chemical filter or a fluid filter. See [filter types](../guides/filters.md#types)
 
 ---
@@ -770,21 +770,21 @@ Please note that due to different natures of AE2 and RS that not every object is
 
 ### Item Stack
 
-| Property    | Type    | Description                                      |
-|-------------|---------|--------------------------------------------------|
-| isCraftable | boolean | Whether the item is craftable (A pattern exists) |
+| Property    | Type    | Description                   |
+|-------------|---------|-------------------------------|
+| isCraftable | boolean | Whether the item is craftable |
 
 ### Fluid Stack
 
-| Property    | Type    | Description                                      |
-|-------------|---------|--------------------------------------------------|
-| isCraftable | boolean | Whether the item is craftable (A pattern exists) |
+| Property    | Type    | Description                    |
+|-------------|---------|--------------------------------|
+| isCraftable | boolean | Whether the fluid is craftable |
 
 ### Chemical Stack
 
-| Property    | Type    | Description                                      |
-|-------------|---------|--------------------------------------------------|
-| isCraftable | boolean | Whether the item is craftable (A pattern exists) |
+| Property    | Type    | Description                       |
+|-------------|---------|-----------------------------------|
+| isCraftable | boolean | Whether the chemical is craftable |
 
 ### Storage Disk
 
