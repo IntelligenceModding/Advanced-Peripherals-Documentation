@@ -2891,7 +2891,7 @@ Storage DISK Drive from AE2 Things inherit the same properties from the classic 
 | Property | Type | Description |
 | --- | --- | --- |
 | id | number | The ID of the task when scheduled via the bridge, or `-1` if not |
-| uuid | string \| nil | UUID of the task, or `nil` if unavailable |
+| uuid | string | UUID of the task |
 | quantity | number | Amount scheduled |
 | resource | [Item/Fluid/Chem Stack Object](<#objects>) | The scheduled resource |
 | completion | floating number between 0 and 1 | Completion ratio |
