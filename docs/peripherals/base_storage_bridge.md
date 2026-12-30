@@ -842,7 +842,7 @@ Storage DISK Drive from AE2 Things inherit the same properties from the classic 
 | storage       | number              | Available storage in bytes                              |
 | coProcessors  | number              | Available co processing units                           |
 | isBusy        | boolean             | Whether the CPU is currently performing a task          |
-| craftingJob   | Crafting Job Object | The job it currently performs                           |
+| craftingJob   | [Crafting Job Details](#crafting-job-details) \| nil | Currently running job, or `nil` when idle or nested in a crafting job |
 | name          | string              | Either "Unnamed" when not named or the name of the CPU  |
 | selectionMode | string              | CPU Selection mode[^6]                                  |
 
@@ -856,7 +856,7 @@ Storage DISK Drive from AE2 Things inherit the same properties from the classic 
 | resource   | [Item/Fluid/Chem Stack Object](#objects)     | The scheduled resource                                          |
 | completion | floating number between 0 and 1              | Completion ratio                                                |
 | crafted    | number                                       | Amount already crafted                                          |
-| cpu        | [AE2 Crafting CPU Object](#ae2-crafting-cpu) | The crafting cpu, nil for RS                                    |
+| cpu        | [AE2 Crafting CPU Object](#ae2-crafting-cpu) \| nil | The crafting CPU, or `nil` for RS or when nested in a crafting CPU |
 
 ### Crafting Job
 
